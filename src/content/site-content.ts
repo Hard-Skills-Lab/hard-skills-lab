@@ -42,6 +42,8 @@ export interface SiteContent {
   cta: {
     apply: string;
     waitlist: string;
+    // Header button while applications are closed
+    interestList: string;
     curriculum: string;
     // Read by screen readers after the Apply button (the form opens in a new tab)
     newTab: string;
@@ -226,14 +228,14 @@ export const content: Record<Language, SiteContent> = {
     },
     cta: {
       apply: 'Apply to the cohort',
-      waitlist: 'Get notified',
+      waitlist: 'Stay updated',
+      interestList: 'Join the interest list',
       curriculum: 'See the curriculum',
       newTab: '(opens in a new tab)',
     },
     announcement: {
-      // The deadline is also in apply.details and the FAQ
       open: 'Cohort 1 applications are open until 1 December.',
-      waitlist: 'Cohort 1 applications open soon.',
+      waitlist: 'Applications for Cohort 1 are now closed.',
     },
     hero: {
       heading: 'Free data and AI training for young Africans',
@@ -495,7 +497,7 @@ export const content: Record<Language, SiteContent> = {
           question: 'When does the next cohort start?',
           // DEV: add the start date here once it is fixed
           answer:
-            'Applications close on 1 December 2026. The start date is not set yet, and we will email you as soon as it is.',
+            'Applications for Cohort 1 closed on 1 December 2026. The dates of the next cohort are not set yet. Join the interest list and we will email you as soon as applications open again.',
         },
         {
           question: 'What do I get at the end?',
@@ -510,7 +512,7 @@ export const content: Record<Language, SiteContent> = {
       intro:
         'Apply for the first cohort and take your first step into data and AI.',
       waitlistIntro:
-        'Applications for the first cohort open soon. Leave your email and we will let you know as soon as they open.',
+        'Stay informed about future cohorts. Applications for Cohort 1 are closed. Join the interest list and we will let you know as soon as the next one opens.',
       photoAlt:
         'A young woman smiling at her laptop, with a notebook beside her',
       details: [
@@ -531,8 +533,8 @@ export const content: Record<Language, SiteContent> = {
         },
         {
           icon: 'calendar',
-          title: 'Application deadline',
-          text: '1 December 2026',
+          title: 'Next cohort',
+          text: 'Dates to be announced',
         },
       ],
       questions: {
@@ -582,14 +584,14 @@ export const content: Record<Language, SiteContent> = {
     },
     cta: {
       apply: 'Postuler à la cohorte',
-      waitlist: 'Me prévenir',
+      waitlist: 'Rester informé',
+      interestList: "S'inscrire à la liste",
       curriculum: 'Voir le curriculum',
       newTab: "(s'ouvre dans un nouvel onglet)",
     },
     announcement: {
-      // La date limite est aussi dans apply.details et la FAQ
       open: "Cohorte 1 : candidatures ouvertes jusqu'au 1er décembre.",
-      waitlist: 'Cohorte 1 : candidatures bientôt ouvertes.',
+      waitlist: 'Les candidatures pour la cohorte 1 sont désormais closes.',
     },
     hero: {
       heading: 'Formation gratuite en données et IA pour les jeunes Africains',
@@ -853,7 +855,7 @@ export const content: Record<Language, SiteContent> = {
           question: 'Quand commence la prochaine cohorte ?',
           // DEV : ajouter la date de début ici dès qu'elle est fixée
           answer:
-            "Les candidatures ferment le 1er décembre 2026. La date de début n'est pas encore fixée, et nous vous écrirons dès qu'elle le sera.",
+            "Les candidatures pour la cohorte 1 ont fermé le 1er décembre 2026. Les dates de la prochaine cohorte ne sont pas encore fixées. Rejoignez la liste des intéressés et nous vous écrirons dès que les candidatures rouvriront.",
         },
         {
           question: "Qu'est-ce que j'obtiens à la fin ?",
@@ -868,7 +870,7 @@ export const content: Record<Language, SiteContent> = {
       intro:
         "Postulez à la première cohorte et faites vos premiers pas dans les données et l'IA.",
       waitlistIntro:
-        'Les candidatures pour la première cohorte ouvrent bientôt. Laissez votre e-mail et nous vous préviendrons dès leur ouverture.',
+        "Restez informé des prochaines cohortes. Les candidatures pour la cohorte 1 sont closes. Rejoignez la liste des intéressés et nous vous préviendrons dès l'ouverture de la prochaine.",
       photoAlt:
         "Une jeune femme sourit devant son ordinateur portable, un cahier à côté d'elle",
       details: [
@@ -889,8 +891,8 @@ export const content: Record<Language, SiteContent> = {
         },
         {
           icon: 'calendar',
-          title: 'Date limite de candidature',
-          text: '1er décembre 2026',
+          title: 'Prochaine cohorte',
+          text: 'Dates à venir',
         },
       ],
       questions: {
@@ -918,7 +920,8 @@ export function getContent(lang: Language): SiteContent {
 }
 
 // Main call to action, used by the header, hero, apply section and mobile bar.
-// It points to the waitlist until applications open (see site-config.ts).
+// It points to the interest list while applications are closed (see
+// site-config.ts). navLabel is the header's wording of the same button.
 export function getMainCta(lang: Language) {
   const { cta, announcement } = content[lang];
 
@@ -926,6 +929,7 @@ export function getMainCta(lang: Language) {
     return {
       href: siteConfig.applicationUrls[lang],
       label: cta.apply,
+      navLabel: cta.apply,
       status: announcement.open,
       newTab: cta.newTab,
     };
@@ -934,6 +938,7 @@ export function getMainCta(lang: Language) {
   return {
     href: siteConfig.waitlistUrls[lang],
     label: cta.waitlist,
+    navLabel: cta.interestList,
     status: announcement.waitlist,
     newTab: cta.newTab,
   };

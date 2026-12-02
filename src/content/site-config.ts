@@ -2,9 +2,10 @@ export const siteConfig = {
   siteUrl: "https://hardskills-lab.org",
 
   // True: every main button says "Apply to the cohort" and opens the
-  // application form in a new tab. False: it says "Get notified" and points
-  // to the waitlist form instead.
-  applicationsOpen: true,
+  // application form in a new tab. False: it says "Stay updated" ("Join the
+  // interest list" in the header) and opens the interest list form instead.
+  // Cohort 1 applications closed on 1 December 2026.
+  applicationsOpen: false,
 
   // Cohort 1 application forms. Both are in the shared drive (Cohort 1 >
   // Google Form) and write to the same Cohort 1 applications spreadsheet.
@@ -16,7 +17,10 @@ export const siteConfig = {
     fr: "https://docs.google.com/forms/d/e/1FAIpQLScbQMLK1RJbsXtKkwSCdA5GDYR3bciJwN4PJ75o5mT6gWrm9g/viewform?hl=fr",
   },
 
-  // TODO: Replace with the real waitlist form (name, email, country is enough)
+  // Interest list forms ("Stay updated"), one per language, both writing to
+  // the same spreadsheet. Questions: docs/interest-list-form.md
+  // TODO: Replace the placeholders with the real Google Form links
+  // (add ?hl=fr to the French one, as for the application form).
   waitlistUrls: {
     en: "https://forms.gle/placeholder-waitlist-en",
     fr: "https://forms.gle/placeholder-waitlist-fr",
