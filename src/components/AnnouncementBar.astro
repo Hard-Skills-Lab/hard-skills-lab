@@ -8,6 +8,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const cta = getMainCta(lang);
+// Form links open in a new tab, the email fallback does not
+const external = /^https?:\/\//.test(cta.href);
 ---
 
 <!-- Thin bar above the header with the cohort status. Empty text = no bar. -->{
@@ -17,12 +19,12 @@ const cta = getMainCta(lang);
         <span class="py-1">{cta.status}</span>
         <a
           href={cta.href}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
           class="inline-flex min-h-9 items-center font-semibold underline decoration-orange decoration-2 underline-offset-4 transition-colors hover:decoration-white"
         >
           {cta.label}
-          <span class="sr-only">&nbsp;{cta.newTab}</span>
+          {external && <span class="sr-only">&nbsp;{cta.newTab}</span>}
         </a>
       </p>
     </div>
