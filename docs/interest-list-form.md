@@ -3,13 +3,52 @@
 Every main button on the site opens this form while applications are closed
 (`applicationsOpen: false` in `src/content/site-config.ts`).
 
-Make two Google Forms, one in English and one in French, like the Cohort 1
-application forms, and link both to the same spreadsheet. Then paste their
-links into `waitlistUrls` in `src/content/site-config.ts` (add `?hl=fr` to the
-French link).
+Until its links are filled in, those buttons open an email to
+contact@hardskills-lab.org instead (subject "Hard Skills Lab: Stay updated"),
+so no visitor hits a dead link. Read that inbox until the forms are live.
 
-Settings: no sign-in required, collect no email automatically (the form asks
-for it), one response is enough.
+## Setup steps
+
+Two forms, one in English and one in French, like the Cohort 1 application
+forms, both writing to one spreadsheet.
+
+1. **Create the English form.** In the shared drive (Cohort 1 > Google Form, or
+   a new "Interest list" folder), New > Google Forms > Blank form. Fill in the
+   title, description and five questions from the English table below. For
+   question 2, open ⋮ > Response validation > Text > Email.
+2. **Settings** (Settings tab):
+   - Responses > Collect email addresses: **Do not collect** (question 2 asks
+     for it).
+   - Responses > Limit to 1 response: **off**, so visitors need no Google
+     sign-in.
+   - Presentation > Confirmation message: paste the English one below.
+3. **Link a spreadsheet.** Responses tab > Link to Sheets > Create a new
+   spreadsheet, named "Interest list".
+4. **Create the French form.** On the English form, ⋮ > Make a copy, then
+   translate every text using the French table. The copy is not linked to the
+   sheet: Responses > Link to Sheets > **Select existing spreadsheet** >
+   "Interest list". It adds a second tab for the French answers.
+5. **Test each form.** Open it in a private window (Send > link icon, or the
+   eye icon), submit one test answer and check it lands in the sheet. Delete
+   the test rows afterwards.
+6. **Copy the links.** Send > link icon. Untick "Shorten URL" to get the full
+   `https://docs.google.com/forms/d/e/.../viewform` link. Add `?hl=fr` to the
+   French one so Google's own labels are French too.
+7. **Paste them into the site.** In `src/content/site-config.ts`:
+
+   ```ts
+   waitlistUrls: {
+     en: "https://docs.google.com/forms/d/e/<english id>/viewform",
+     fr: "https://docs.google.com/forms/d/e/<french id>/viewform?hl=fr",
+   },
+   ```
+
+   Run `npx astro build`, open `/en/` and `/fr/`, click "Stay updated" and
+   check it opens the right form in a new tab. Commit and merge to `main` to
+   deploy.
+
+Each language is independent: if only one form is ready, fill in that link
+and the other page keeps the email fallback.
 
 ## English
 

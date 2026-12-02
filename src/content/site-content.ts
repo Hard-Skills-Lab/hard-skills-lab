@@ -935,8 +935,13 @@ export function getMainCta(lang: Language) {
     };
   }
 
+  // No form link yet: an email to the team, with the button text as subject
+  const href =
+    siteConfig.waitlistUrls[lang] ||
+    `mailto:${siteConfig.social.email}?subject=${encodeURIComponent(`Hard Skills Lab: ${cta.waitlist}`)}`;
+
   return {
-    href: siteConfig.waitlistUrls[lang],
+    href,
     label: cta.waitlist,
     navLabel: cta.interestList,
     status: announcement.waitlist,
