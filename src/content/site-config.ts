@@ -30,6 +30,7 @@ export const siteConfig = {
   social: {
     // TODO: Add real social URLs when available
     email: 'contact@hardskills-lab.org',
+    youtube: 'https://www.youtube.com/@hardskillslab',
     linkedin: 'https://www.linkedin.com/company/hardskillslab',
     instagram: 'https://www.instagram.com/hardskillslab/',
     // Page created on 30 October 2026. Switch to facebook.com/hardskillslab

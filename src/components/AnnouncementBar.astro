@@ -1,6 +1,7 @@
 ---
 import type { Language } from "../content/site-config";
-import { getMainCta } from "../content/site-content";
+import { siteConfig } from "../content/site-config";
+import { getContent, getMainCta } from "../content/site-content";
 
 interface Props {
   lang: Language;
@@ -8,8 +9,15 @@ interface Props {
 
 const { lang } = Astro.props;
 const cta = getMainCta(lang);
-// Form links open in a new tab, the email fallback does not
-const external = /^https?:\/\//.test(cta.href);
+
+// Applications open: the bar links to the form. Closed: it links to the
+// classes on YouTube, and the interest list stays on the main buttons.
+const link = siteConfig.applicationsOpen
+  ? { href: cta.href, label: cta.label }
+  : {
+      href: siteConfig.social.youtube,
+      label: getContent(lang).announcement.watch,
+    };
 ---
 
 <!-- Thin bar above the header with the cohort status. Empty text = no bar. -->{
@@ -18,13 +26,13 @@ const external = /^https?:\/\//.test(cta.href);
       <p class="container-page flex flex-wrap items-center justify-center gap-x-3 text-center text-xs sm:text-sm">
         <span class="py-1">{cta.status}</span>
         <a
-          href={cta.href}
-          target={external ? "_blank" : undefined}
-          rel={external ? "noopener noreferrer" : undefined}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex min-h-9 items-center font-semibold underline decoration-orange decoration-2 underline-offset-4 transition-colors hover:decoration-white"
         >
-          {cta.label}
-          {external && <span class="sr-only">&nbsp;{cta.newTab}</span>}
+          {link.label}
+          <span class="sr-only">&nbsp;{cta.newTab}</span>
         </a>
       </p>
     </div>

@@ -5,6 +5,7 @@ import AboutSection from "@/components/home/AboutSection.astro";
 import ApplySection from "@/components/home/ApplySection.astro";
 import CurriculumSection from "@/components/home/CurriculumSection.astro";
 import FaqSection from "@/components/home/FaqSection.astro";
+import FreeNotice from "@/components/home/FreeNotice.astro";
 import HeroSection from "@/components/home/HeroSection.astro";
 import HowItWorksSection from "@/components/home/HowItWorksSection.astro";
 import ProgramSection from "@/components/home/ProgramSection.astro";
@@ -36,6 +37,7 @@ const t = getContent(lang);
     <AboutSection lang={lang} />
     <FaqSection lang={lang} />
     <ApplySection lang={lang} />
+    <FreeNotice lang={lang} />
   </main>
 
   <SiteFooter lang={lang} footer={t.footer} navigation={t.navigation} />

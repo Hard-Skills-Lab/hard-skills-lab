@@ -51,7 +51,10 @@ export interface SiteContent {
   // Thin bar above the header. Leave the texts empty to hide it.
   announcement: {
     open: string;
+    // While applications are closed, the bar sends people to the classes
+    // on YouTube instead
     waitlist: string;
+    watch: string;
   };
   hero: {
     // The page's H1. Says plainly what we offer, because search engines and
@@ -189,6 +192,13 @@ export interface SiteContent {
       cta: string;
     };
   };
+  // Band above the footer: the program is free, and our official pages
+  notice: {
+    title: string;
+    // Followed by the contact email
+    text: string;
+    pagesTitle: string;
+  };
   footer: {
     tagline: string;
     navigation: string;
@@ -235,7 +245,8 @@ export const content: Record<Language, SiteContent> = {
     },
     announcement: {
       open: 'Cohort 1 applications are open until 1 December.',
-      waitlist: 'Applications for Cohort 1 are now closed.',
+      waitlist: 'Cohort 1 is live. Every class is free on YouTube.',
+      watch: 'Watch the classes',
     },
     hero: {
       heading: 'Free data and AI training for young Africans',
@@ -328,6 +339,7 @@ export const content: Record<Language, SiteContent> = {
         'Matplotlib',
         'seaborn',
         'scikit-learn',
+        'Gradio',
       ],
       tracks: [
         {
@@ -372,20 +384,20 @@ export const content: Record<Language, SiteContent> = {
             'Teach a computer to predict, classify and find groups in data, then check honestly how well it works.',
           // Each week only uses Python already taught in the data track
           weeks: [
-            'What AI and ML are, no code yet',
-            'How machines learn: features, labels, error',
-            'First model: predicting a number',
+            'The map of AI and ML, no code yet',
+            'How a model learns, and how we judge it',
+            'Regression: predicting a number',
             'Classification: predicting a category',
-            'Better models: features, overfitting, comparison',
-            'Finding groups and explaining results',
-            'Generative AI, responsible AI, capstone plan',
-            'Capstone: test, explain and present your model',
+            'Choosing a model: overfitting, validation and tuning',
+            'Unsupervised learning: groups and odd cases',
+            'Deployment and ML in industry',
+            'Capstone: demo your model and explain its limits',
           ],
           outcomes: [
             'Explain in plain words how machines learn from data',
-            'Train and test regression and classification models',
-            'Compare models fairly and pick the right metric',
-            "Use generative AI responsibly and know a model's limits",
+            'Tell which kind of model fits a problem',
+            'Train, validate and test regression and classification models',
+            'Compare models fairly and put one online as a small app',
           ],
         },
       ],
@@ -471,7 +483,8 @@ export const content: Record<Language, SiteContent> = {
       questions: [
         {
           question: 'Is it really free?',
-          answer: 'Yes. There are no fees to apply or to take part.',
+          answer:
+            "Yes. There are no fees to apply or to take part, and we never ask for money. If someone asks you to pay for Hard Skills Lab, don't pay, and send us a screenshot.",
         },
         {
           question: 'Do I need to know how to code?',
@@ -543,6 +556,11 @@ export const content: Record<Language, SiteContent> = {
         cta: 'Contact us',
       },
     },
+    notice: {
+      title: 'Hard Skills Lab is free. We never ask for money.',
+      text: "If someone asks you to pay for Hard Skills Lab, don't pay. Send us a screenshot at",
+      pagesTitle: 'Our official pages',
+    },
     footer: {
       tagline:
         'Training young Africans in data and AI through free, practical, project-first learning.',
@@ -591,7 +609,8 @@ export const content: Record<Language, SiteContent> = {
     },
     announcement: {
       open: "Cohorte 1 : candidatures ouvertes jusqu'au 1er décembre.",
-      waitlist: 'Les candidatures pour la cohorte 1 sont désormais closes.',
+      waitlist: 'La cohorte 1 est en cours. Cours gratuits sur YouTube.',
+      watch: 'Voir les cours',
     },
     hero: {
       heading: 'Formation gratuite en données et IA pour les jeunes Africains',
@@ -685,6 +704,7 @@ export const content: Record<Language, SiteContent> = {
         'Matplotlib',
         'seaborn',
         'scikit-learn',
+        'Gradio',
       ],
       tracks: [
         {
@@ -729,20 +749,20 @@ export const content: Record<Language, SiteContent> = {
             "Apprenez à un ordinateur à prédire, classer et trouver des groupes dans des données, puis vérifiez honnêtement ce qu'il vaut.",
           // Chaque semaine n'utilise que le Python déjà vu dans le parcours données
           weeks: [
-            "L'IA et le ML, sans code pour commencer",
-            'Comment une machine apprend : variables, étiquettes, erreur',
-            'Premier modèle : prédire un nombre',
+            "La carte de l'IA et du ML, sans code pour commencer",
+            'Comment un modèle apprend, et comment on le juge',
+            'Régression : prédire un nombre',
             'Classification : prédire une catégorie',
-            'De meilleurs modèles : variables, surapprentissage, comparaison',
-            'Trouver des groupes et expliquer les résultats',
-            'IA générative, IA responsable, plan du projet final',
-            'Projet final : tester, expliquer et présenter votre modèle',
+            'Choisir un modèle : surapprentissage, validation et réglages',
+            'Apprentissage non supervisé : groupes et cas atypiques',
+            'Déploiement et ML en entreprise',
+            'Projet final : montrer votre modèle et expliquer ses limites',
           ],
           outcomes: [
             'Expliquer simplement comment une machine apprend des données',
-            'Entraîner et tester des modèles de régression et de classification',
-            'Comparer des modèles avec rigueur et choisir la bonne métrique',
-            "Utiliser l'IA générative de façon responsable et connaître les limites d'un modèle",
+            'Reconnaître quel type de modèle convient à un problème',
+            'Entraîner, valider et tester des modèles de régression et de classification',
+            'Comparer des modèles avec rigueur et en mettre un en ligne sous forme de petite application',
           ],
         },
       ],
@@ -829,7 +849,7 @@ export const content: Record<Language, SiteContent> = {
         {
           question: 'Le programme est-il vraiment gratuit ?',
           answer:
-            "Oui. Il n'y a aucun frais, ni pour postuler ni pour participer.",
+            "Oui. Il n'y a aucun frais, ni pour postuler ni pour participer, et nous ne demandons jamais d'argent. Si quelqu'un vous demande de payer pour Hard Skills Lab, ne payez pas et envoyez-nous une capture d'écran.",
         },
         {
           question: 'Faut-il savoir coder ?',
@@ -900,6 +920,11 @@ export const content: Record<Language, SiteContent> = {
         text: "Contactez l'équipe.",
         cta: 'Nous contacter',
       },
+    },
+    notice: {
+      title: "Hard Skills Lab est gratuit. Nous ne demandons jamais d'argent.",
+      text: "Si quelqu'un vous demande de payer pour Hard Skills Lab, ne payez pas. Envoyez-nous une capture d'écran à",
+      pagesTitle: 'Nos pages officielles',
     },
     footer: {
       tagline:

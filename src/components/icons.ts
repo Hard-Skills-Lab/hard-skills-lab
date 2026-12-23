@@ -28,6 +28,8 @@ export const iconPaths = {
   helpCircle:
     '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17v.01"/>',
   // Simplified outlines, replace with official brand icons if needed
+  youtube:
+    '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
   linkedin:
     '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-1.7 1.3-2 2.5-2s2.5.8 2.5 2.5V16"/>',
   instagram:
