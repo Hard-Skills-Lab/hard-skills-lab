@@ -1,0 +1,33 @@
+---
+// What every page shares: top bar, header, the "never ask for money" band and
+// the footer. BaseLayout.astro holds the <head>.
+import AnnouncementBar from "@/components/AnnouncementBar.astro";
+import FreeNotice from "@/components/FreeNotice.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import type { PageName } from "@/content/pages";
+import type { Language } from "@/content/site-config";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  lang: Language;
+  page: PageName;
+  title: string;
+  description: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+---
+
+<BaseLayout lang={lang} page={page} title={title} description={description}>
+  <AnnouncementBar lang={lang} />
+  <SiteHeader lang={lang} page={page} />
+
+  <!-- id="main" is the target of the skip link in BaseLayout -->
+  <main id="main">
+    <slot />
+    <FreeNotice lang={lang} />
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>

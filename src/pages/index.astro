@@ -5,9 +5,10 @@
 // Link previews (LinkedIn, WhatsApp) do not run JavaScript, so the English
 // sharing tags are repeated here.
 import { siteConfig } from "../content/site-config";
-import { getContent } from "../content/site-content";
+import { getHome } from "../content/home";
+import { ogImageAlt } from "../content/site-content";
 
-const { meta } = getContent("en");
+const { meta } = getHome("en");
 const enUrl = new URL("/en/", siteConfig.siteUrl);
 const frUrl = new URL("/fr/", siteConfig.siteUrl);
 const ogImage = new URL("/og/og-en.png", siteConfig.siteUrl);
@@ -41,7 +42,7 @@ const ogImage = new URL("/og/og-en.png", siteConfig.siteUrl);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={meta.ogImageAlt} />
+    <meta property="og:image:alt" content={ogImageAlt.en} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <!-- is:inline so it runs at once, before the page renders -->

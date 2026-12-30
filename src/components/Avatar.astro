@@ -1,0 +1,35 @@
+---
+// Round photo of a team member, or their initials while there is no photo
+import { Image } from "astro:assets";
+import type { Person } from "@/content/team";
+
+interface Props {
+  person: Person;
+  /** Size of the circle and of the initials */
+  class?: string;
+}
+
+const { person, class: className } = Astro.props;
+
+// "Kokou Hugues Minasseh" gives "HM": the name people use, then the last name
+const initials = person.first[0]! + person.name.split(" ").at(-1)![0]!;
+---
+
+{
+  person.photo ? (
+    <Image
+      src={person.photo}
+      alt={person.name}
+      widths={[176, 260, 520]}
+      sizes="(min-width: 1024px) 240px, 88px"
+      class:list={["aspect-square shrink-0 rounded-full border border-rule object-cover", className]}
+    />
+  ) : (
+    <span
+      class:list={["flex aspect-square shrink-0 items-center justify-center rounded-full border border-rule bg-sand font-heading font-bold text-rust", className]}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+  )
+}

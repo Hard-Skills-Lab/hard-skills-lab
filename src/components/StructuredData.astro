@@ -1,23 +1,32 @@
 ---
 // Structured data (JSON-LD). It tells search engines and AI tools, in a form
 // machines can read, who runs the site, what the two tracks are and what the
-// FAQ answers. Everything comes from the same content as the visible page,
-// so the two always match.
+// questions on the programme page answer. Everything comes from the same
+// content as the visible pages, so the two always match.
 import { siteConfig } from "../content/site-config";
 import type { Language } from "../content/site-config";
-import { getContent } from "../content/site-content";
+import { getTracks, getWeeks } from "../content/classes";
+import { getHome } from "../content/home";
+import type { PageName } from "../content/pages";
+import { pathTo } from "../content/pages";
+import { getProgramme } from "../content/programme";
+import { getTeam } from "../content/team";
 import { socialLinks } from "../content/social-links";
 
 interface Props {
   lang: Language;
+  page: PageName;
   // Canonical address of the page, e.g. https://hardskills-lab.org/en/
   pageUrl: URL;
   title: string;
   description: string;
 }
 
-const { lang, pageUrl, title, description } = Astro.props;
-const { curriculum, faq } = getContent(lang);
+const { lang, page, pageUrl, title, description } = Astro.props;
+const tracks = getTracks(lang);
+const weeks = getWeeks(lang);
+const { people } = getTeam(lang);
+const programmeUrl = new URL(pathTo("programme", lang), siteConfig.siteUrl).href;
 
 const homeUrl = new URL("/", siteConfig.siteUrl).href;
 
@@ -33,8 +42,7 @@ const organization = {
   // 400 x 400 PNG (Google asks for at least 112 x 112)
   logo: new URL("/logo.png", siteConfig.siteUrl).href,
   email: siteConfig.social.email,
-  description,
-  areaServed: "Africa",
+  description: getHome(lang).meta.description,
   knowsLanguage: ["en", "fr"],
   // The organisation's own pages on YouTube, LinkedIn, Instagram and Facebook
   sameAs: socialLinks.map((link) => link.href),
@@ -60,38 +68,35 @@ const webPage = {
   about: { "@id": orgId },
 };
 
-// One course per track. Both are free, online, for beginners, and run in
-// French and English.
-const courses = curriculum.tracks.map((track) => ({
+// One course per track. Both are free, online and for beginners. The first
+// person on the team page leads Data Analysis, the second leads AI.
+const courses = (["data", "ai"] as const).map((track, index) => ({
   "@type": "Course",
-  name: track.title,
-  description: track.summary,
-  url: new URL("#curriculum", pageUrl).href,
+  name: tracks[track].videoTitle,
+  description: weeks.map((week) => week[track].title).join(". ") + ".",
+  url: programmeUrl,
   provider: { "@id": orgId },
   inLanguage: ["en", "fr"],
   isAccessibleForFree: true,
   educationalLevel: lang === "fr" ? "Débutant" : "Beginner",
-  teaches: track.outcomes,
   hasCourseInstance: {
     "@type": "CourseInstance",
     courseMode: "Online",
-    // sameAs is left out of the JSON when the lead has no LinkedIn link
     instructor: {
       "@type": "Person",
-      name: track.lead.name,
-      sameAs: track.lead.linkedin || undefined,
+      name: people[index]!.name,
+      sameAs: people[index]!.links.map((link) => link.href),
     },
   },
 }));
 
-// The FAQ section, question by question
+// The questions of the programme page
 const faqPage = {
   "@type": "FAQPage",
-  "@id": `${pageUrl.href}#faq`,
-  url: new URL("#faq", pageUrl).href,
+  "@id": `${programmeUrl}#faq`,
+  url: `${programmeUrl}#faq`,
   inLanguage: lang,
-  isPartOf: { "@id": `${pageUrl.href}#webpage` },
-  mainEntity: faq.questions.map((item) => ({
+  mainEntity: getProgramme(lang).questions.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer },
@@ -100,7 +105,13 @@ const faqPage = {
 
 const graph = {
   "@context": "https://schema.org",
-  "@graph": [organization, website, webPage, ...courses, faqPage],
+  "@graph": [
+    organization,
+    website,
+    webPage,
+    ...(page !== "events" && page !== "team" ? courses : []),
+    ...(page === "programme" ? [faqPage] : []),
+  ],
 };
 
 // "<" is escaped so no text can close the <script> tag early

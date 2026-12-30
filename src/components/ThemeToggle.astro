@@ -4,17 +4,10 @@ import Icon from "./Icon.astro";
 interface Props {
   /** Name of the button, read by screen readers, e.g. "Dark theme" */
   label: string;
-  /** "dark" for the phone menu, "light" for the header */
-  tone?: "light" | "dark";
   class?: string;
 }
 
-const { label, tone = "light", class: className } = Astro.props;
-
-const tones = {
-  light: "text-ink hover:text-orange-deep",
-  dark: "text-white/80 hover:text-white",
-};
+const { label, class: className } = Astro.props;
 ---
 
 <!--
@@ -28,8 +21,7 @@ const tones = {
   aria-pressed="false"
   aria-label={label}
   class:list={[
-    "inline-flex size-11 items-center justify-center transition-colors",
-    tones[tone],
+    "inline-flex size-11 items-center justify-center text-ink transition-colors hover:text-rust",
     className,
   ]}
 >

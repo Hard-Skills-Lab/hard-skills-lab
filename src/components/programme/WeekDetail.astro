@@ -1,0 +1,47 @@
+---
+// The Saturday and Sunday classes of one week, with a link when the
+// recording is online
+import type { Week } from "@/content/classes";
+import { getVideo, videoUrl } from "@/content/classes";
+import { getProgramme } from "@/content/programme";
+import type { Language } from "@/content/site-config";
+import { getShared } from "@/content/site-content";
+
+interface Props {
+  lang: Language;
+  number: number;
+  week: Week;
+}
+
+const { lang, number, week } = Astro.props;
+const { map } = getProgramme(lang);
+const { newTab } = getShared(lang);
+
+const halves = [
+  { day: map.saturday, info: week.data, video: getVideo(lang, number, "data"), line: "border-glow" },
+  { day: map.sunday, info: week.ai, video: getVideo(lang, number, "ai"), line: "border-[#f4f1ea]" },
+];
+---
+
+<div class="grid gap-x-10 gap-y-6 md:grid-cols-2">
+  {
+    halves.map(({ day, info, video, line }) => (
+      <div class:list={["border-t-4 pt-3.5", line]}>
+        <p class="text-sm font-bold uppercase tracking-[0.1em] text-glow">{day}</p>
+        <h3 class="mt-1 text-2xl leading-tight">{info.title}</h3>
+        <p class="mt-1.5 text-pale">{info.text}</p>
+        {video && (
+          <a
+            href={videoUrl(video.id)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-1 inline-flex min-h-11 items-center font-bold underline underline-offset-3 hover:text-glow"
+          >
+            {map.watch}
+            <span class="sr-only">&nbsp;{newTab}</span>
+          </a>
+        )}
+      </div>
+    ))
+  }
+</div>

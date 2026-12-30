@@ -3,30 +3,34 @@
 // The browser only downloads the subsets the page uses (Latin for EN and FR).
 import "@fontsource-variable/space-grotesk/wght.css";
 import "@fontsource-variable/source-sans-3/wght.css";
-import "@fontsource/ibm-plex-mono/400.css";
 // The heading and body fonts are preloaded, so they arrive with the page and
 // the text does not jump when they replace the fallback font (layout shift).
 import spaceGroteskFont from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 import sourceSansFont from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url";
 import "../styles/global.css";
+import { pagePaths } from "../content/pages";
+import type { PageName } from "../content/pages";
 import { siteConfig } from "../content/site-config";
-import { getContent } from "../content/site-content";
+import type { Language } from "../content/site-config";
+import { getShared, ogImageAlt } from "../content/site-content";
 import StructuredData from "../components/StructuredData.astro";
 
 interface Props {
   title: string;
   description: string;
-  lang: "en" | "fr";
+  lang: Language;
+  page: PageName;
 }
 
-const { title, description, lang } = Astro.props;
-const { header, meta } = getContent(lang);
+const { title, description, lang, page } = Astro.props;
+const { header } = getShared(lang);
 const alternateLang = lang === "en" ? "fr" : "en";
-const canonicalUrl = new URL(Astro.url.pathname, siteConfig.siteUrl);
-const alternateUrl = new URL(`/${alternateLang}/`, siteConfig.siteUrl);
+const absolute = (path: string) => new URL(path, siteConfig.siteUrl);
+const canonicalUrl = absolute(pagePaths[page][lang]);
+const alternateUrl = absolute(pagePaths[page][alternateLang]);
 
 // 1200 x 630 sharing image, one per language (public/og/)
-const ogImage = new URL(`/og/og-${lang}.png`, siteConfig.siteUrl);
+const ogImage = absolute(`/og/og-${lang}.png`);
 ---
 
 <!doctype html>
@@ -91,7 +95,7 @@ const ogImage = new URL(`/og/og-${lang}.png`, siteConfig.siteUrl);
     <link
       rel="alternate"
       hreflang="x-default"
-      href={new URL("/en/", siteConfig.siteUrl)}
+      href={absolute(pagePaths[page].en)}
     />
 
     <!-- Open Graph / Social -->
@@ -103,7 +107,7 @@ const ogImage = new URL(`/og/og-${lang}.png`, siteConfig.siteUrl);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={meta.ogImageAlt} />
+    <meta property="og:image:alt" content={ogImageAlt[lang]} />
     <meta property="og:locale" content={lang === "en" ? "en_US" : "fr_FR"} />
     <meta
       property="og:locale:alternate"
@@ -113,7 +117,7 @@ const ogImage = new URL(`/og/og-${lang}.png`, siteConfig.siteUrl);
     <meta name="twitter:image" content={ogImage} />
 
     <!-- Structured data for search engines and AI tools -->
-    <StructuredData lang={lang} pageUrl={canonicalUrl} title={title} description={description} />
+    <StructuredData lang={lang} page={page} pageUrl={canonicalUrl} title={title} description={description} />
 
     <title>{title}</title>
   </head>

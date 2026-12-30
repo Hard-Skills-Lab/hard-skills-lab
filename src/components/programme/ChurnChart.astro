@@ -1,0 +1,19 @@
+---
+// 1,000 test customers, one dot each. The neural network was wrong for 18 of
+// them (10 + 8 in the project's confusion matrix). The dots are in no special
+// order, so the places of the 18 are only spread over the picture.
+interface Props {
+  label: string;
+}
+
+const wrong = [37, 82, 141, 196, 263, 318, 377, 402, 455, 521, 588, 640, 689, 733, 801, 858, 912, 967];
+const right = Array.from({ length: 1000 }, (_, i) => i).filter((i) => !wrong.includes(i));
+const x = (i: number) => (8 + (i % 50) * 9.88).toFixed(1);
+const y = (i: number) => (8 + Math.floor(i / 50) * 9.2).toFixed(1);
+---
+
+<svg viewBox="0 0 500 192" class="h-auto w-full" role="img" aria-label={Astro.props.label}>
+  <!-- One path for the 982 dots, much lighter than 982 circles -->
+  <path d={right.map((i) => `M${x(i)} ${y(i)}h0`).join("")} stroke="#a9a698" stroke-width="5.8" stroke-linecap="round"></path>
+  {wrong.map((i) => <circle cx={x(i)} cy={y(i)} r="5" class="fill-orange" />)}
+</svg>

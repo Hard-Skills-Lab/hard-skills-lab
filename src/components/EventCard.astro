@@ -1,0 +1,27 @@
+---
+import type { HslEvent } from "@/content/events";
+
+interface Props {
+  event: HslEvent;
+  /** "Live session" or "Recorded lecture" */
+  kind: string;
+  link: string;
+  newTab: string;
+}
+
+const { event, kind, link, newTab } = Astro.props;
+---
+
+<article class="flex flex-col items-start gap-3 rounded-md border border-rule bg-card p-6 sm:p-7">
+  <p class="rounded-sm bg-sand px-2.5 py-1 text-[0.8125rem] font-bold uppercase leading-tight tracking-[0.06em]">{kind}</p>
+  <h3 class="text-[1.5625rem]">{event.title}</h3>
+  <p class="text-soft">{event.text}</p>
+  <p class="font-bold text-rust">{[event.when, event.speaker].filter(Boolean).join(" · ")}</p>
+  {
+    event.href && (
+      <a href={event.href} target="_blank" rel="noopener noreferrer" class="text-link inline-flex min-h-11 items-center">
+        {link}<span class="sr-only">&nbsp;{newTab}</span>
+      </a>
+    )
+  }
+</article>

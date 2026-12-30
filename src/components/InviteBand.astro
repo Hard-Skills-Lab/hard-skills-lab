@@ -1,0 +1,19 @@
+---
+// Orange band at the end of the Team and Events pages
+interface Props {
+  title: string;
+  text: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<section class="bg-accent py-11 text-white sm:py-14">
+  <div class="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+    <div>
+      <h2 class="heading-section">{title}</h2>
+      <p class="mt-2.5 max-w-xl text-xl">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-3.5"><slot /></div>
+  </div>
+</section>

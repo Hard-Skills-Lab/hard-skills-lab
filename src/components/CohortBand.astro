@@ -1,0 +1,28 @@
+---
+import type { Language } from "@/content/site-config";
+import { getCohort, getCohortLink } from "@/content/cohort";
+import { getShared } from "@/content/site-content";
+import Button from "./Button.astro";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getCohort(lang);
+const link = getCohortLink(lang);
+const { newTab } = getShared(lang);
+---
+
+<section id="cohort" class="section-y bg-accent text-white">
+  <div class="container-page flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-16">
+    <div class="lg:flex-1">
+      <h2 class="heading-section">{t.title}</h2>
+      <p class="mt-3 max-w-2xl text-xl">{t.text}</p>
+    </div>
+    <div class="lg:w-84">
+      <Button href={link.href} newTab={newTab} variant="white" class="w-full text-lg">{link.label}</Button>
+      <p class="mt-3 text-base">{t.note}</p>
+    </div>
+  </div>
+</section>

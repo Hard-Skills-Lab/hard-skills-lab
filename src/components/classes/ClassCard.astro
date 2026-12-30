@@ -1,0 +1,37 @@
+---
+import type { Video } from "@/content/classes";
+import { videoUrl } from "@/content/classes";
+import { getClassesPage } from "@/content/classes-page";
+import type { Language } from "@/content/site-config";
+import { getShared } from "@/content/site-content";
+import VideoPicture from "./VideoPicture.astro";
+
+interface Props {
+  lang: Language;
+  week: number;
+  video: Video;
+  /** Name of the track, on the picture */
+  name: string;
+  /** Subject of the week */
+  title: string;
+}
+
+const { lang, week, video, name, title } = Astro.props;
+const { classes } = getClassesPage(lang);
+const { newTab } = getShared(lang);
+---
+
+<a
+  href={videoUrl(video.id)}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group flex flex-col overflow-hidden rounded-md border border-rule bg-card transition-shadow hover:shadow-lg"
+>
+  <VideoPicture title={name} label={`${classes.fullClass}\u00a0${week}`} language={classes.language} length={video.length} />
+  <span class="flex flex-1 flex-col gap-2.5 p-5">
+    <h3 class="text-[1.3125rem]">{title}</h3>
+    <span class="text-link mt-auto group-hover:text-ink">
+      {classes.watch}<span class="sr-only">&nbsp;{newTab}</span>
+    </span>
+  </span>
+</a>

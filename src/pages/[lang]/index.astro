@@ -1,11 +1,10 @@
 ---
 import HomePage from "@/components/home/HomePage.astro";
+import type { Language } from "@/content/site-config";
 
 export function getStaticPaths() {
   return [{ params: { lang: "en" } }, { params: { lang: "fr" } }];
 }
-
-const { lang } = Astro.params;
 ---
 
-<HomePage lang={lang as "en" | "fr"} />
+<HomePage lang={Astro.params.lang as Language} />

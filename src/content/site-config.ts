@@ -1,13 +1,13 @@
 export const siteConfig = {
   siteUrl: 'https://hardskills-lab.org',
 
-  // True: every main button says "Apply to the cohort" and opens the
-  // application form in a new tab. False: it says "Stay updated" ("Join the
-  // interest list" in the header) and opens the interest list form instead.
+  // The Cohort 2 band on the home page. True: its button opens the application
+  // form. False: it opens the interest list form instead.
   // Cohort 1 applications closed on 1 December 2026.
   applicationsOpen: false,
 
-  // Cohort 1 application forms. Both are in the shared drive (Cohort 1 >
+  // Cohort 1 application forms, to replace with the Cohort 2 forms before
+  // applicationsOpen goes back to true. Both are in the shared drive (Cohort 1 >
   // Google Form) and write to the same Cohort 1 applications spreadsheet.
   // Each page opens the form in its own language. hl=fr also puts Google's
   // own labels (Submit, Your answer...) in French when the browser is in
@@ -28,7 +28,6 @@ export const siteConfig = {
   },
 
   social: {
-    // TODO: Add real social URLs when available
     email: 'contact@hardskills-lab.org',
     youtube: 'https://www.youtube.com/@hardskillslab',
     linkedin: 'https://www.linkedin.com/company/hardskillslab',

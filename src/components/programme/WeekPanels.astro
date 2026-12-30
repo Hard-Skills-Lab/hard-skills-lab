@@ -1,0 +1,43 @@
+---
+// Computers: what the chosen week holds, under the map (TrackMap.astro)
+import { getWeeks } from "@/content/classes";
+import { getProgramme } from "@/content/programme";
+import type { Language } from "@/content/site-config";
+import WeekArt from "./WeekArt.astro";
+import WeekDetail from "./WeekDetail.astro";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const { map } = getProgramme(lang);
+---
+
+<div class="mt-3.5 min-h-[236px] rounded-md bg-white/10 p-7" aria-live="polite">
+  {
+    getWeeks(lang).map((week, index) => (
+      <div id={`week-${index + 1}`} data-week-panel hidden={index > 0}>
+        <p class="font-heading text-xl font-bold">{map.week} {index + 1}</p>
+        <div class="mt-4.5 grid grid-cols-[300px_1fr] items-start gap-10">
+          <WeekArt week={index + 1} lang={lang} />
+          <WeekDetail lang={lang} number={index + 1} week={week} />
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("button[data-week]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-week-panel]");
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== `week-${button.dataset.week}`;
+      });
+    });
+  });
+</script>
