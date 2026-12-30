@@ -24,6 +24,8 @@ All texts and links are in `src/content/`. English and French sit side by side, 
 | --- | --- |
 | The videos, the next dates, the 8 weeks | `classes.ts` |
 | The home page | `home.ts` |
+| The classes page | `classes-page.ts` |
+| The Cohort 2 band | `cohort.ts` |
 | The programme page | `programme.ts` |
 | The team | `team.ts` |
 | The events | `events.ts` |
@@ -33,16 +35,16 @@ All texts and links are in `src/content/`. English and French sit side by side, 
 
 ### After each weekend
 
-1. In `classes.ts`, add the video id and length of each class under `videos`. The home page then shows the newest week, and the week on the map gets its "Watch the class" link.
+1. In `classes.ts`, add the video id and length of each class under `videos`. The classes page then shows the newest week, and the week on the map gets its "Watch the class" link.
 2. In the same file, write the next dates in `getNextClasses`. Old dates hide by themselves.
 
 ### Add an event
 
-In `events.ts`, only once the date is fixed and the speaker agrees to be named. Before that, the page says that the first event is on its way.
+In `events.ts`. Without a `date` the event stays under "Coming up". Write the speaker's name only when they agree. With no event, the page says that the first one is on its way.
 
 ### Add a photo to the team page
 
-Put it in `src/assets/team/` (portrait, 4 by 5, at least 520 pixels wide), import it at the top of `team.ts` and set `photo` for that person. Without a photo the page shows initials.
+Put it in `src/assets/team/` (square, at least 520 pixels wide, face in the middle), import it at the top of `team.ts` and set `photo` for that person. Without a photo the page shows initials.
 
 ### Open applications
 
@@ -50,7 +52,7 @@ In `site-config.ts`, put the new forms in `applicationUrls`, then set `applicati
 
 ## How the code is organised
 
-- `src/pages/` holds the addresses. `[lang]/index.astro` is the home page, `[lang]/[page].astro` the three others.
+- `src/pages/` holds the addresses. `[lang]/index.astro` is the home page, `[lang]/[page].astro` the others.
 - `src/layouts/` holds the `<head>` (`BaseLayout`) and what every page shares (`PageLayout`).
 - `src/components/` holds the pages and their parts.
 - `src/styles/global.css` holds the colours, the dark theme and the text styles.

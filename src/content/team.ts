@@ -1,4 +1,6 @@
 import type { ImageMetadata } from "astro";
+import gervaisPhoto from "../assets/team/gervais.jpg";
+import huguesPhoto from "../assets/team/hugues.jpg";
 import type { Language } from "./site-config";
 import { translator } from "./translate";
 
@@ -7,7 +9,7 @@ export interface Person {
   name: string;
   role: string;
   bio: string;
-  // Put the photo in src/assets/team/ and import it here. Without a photo the
+  // Square photo in src/assets/team/, shown as a circle. Without a photo the
   // page shows the person's initials.
   photo?: ImageMetadata;
   background: string[];
@@ -22,6 +24,7 @@ export function getTeam(lang: Language) {
   const people: Person[] = [
     {
       first: "Hugues",
+      photo: huguesPhoto,
       name: "Kokou Hugues Minasseh",
       role: t("Data Analysis track", "Parcours analyse de données"),
       bio: t(
@@ -45,6 +48,7 @@ export function getTeam(lang: Language) {
     },
     {
       first: "Gervais",
+      photo: gervaisPhoto,
       name: "Yao Gervais Amoah",
       role: t("AI and Machine Learning track", "Parcours IA et machine learning"),
       bio: t(

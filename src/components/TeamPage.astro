@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import Avatar from "@/components/Avatar.astro";
 import Button from "@/components/Button.astro";
 import InviteBand from "@/components/InviteBand.astro";
 import { pathTo } from "@/content/pages";
@@ -16,8 +16,6 @@ const { lang } = Astro.props;
 const t = getTeam(lang);
 const { newTab } = getShared(lang);
 
-// "Kokou Hugues Minasseh" gives "HM": the name people use, then the last name
-const initials = (first: string, name: string) => first[0]! + name.split(" ").at(-1)![0]!;
 ---
 
 <PageLayout lang={lang} page="team" title={t.meta.title} description={t.meta.description}>
@@ -42,23 +40,8 @@ const initials = (first: string, name: string) => first[0]! + name.split(" ").at
   <section class="section-y container-page flex flex-col gap-6">
     {
       t.people.map((person) => (
-        <article class="grid grid-cols-[84px_1fr] gap-x-4 rounded-md border border-rule bg-card p-5 sm:p-8 lg:grid-cols-[260px_1fr] lg:gap-x-10">
-          {person.photo ? (
-            <Image
-              src={person.photo}
-              alt={person.name}
-              widths={[168, 260, 520]}
-              sizes="(min-width: 1024px) 260px, 84px"
-              class="aspect-square w-full rounded object-cover lg:row-span-2 lg:aspect-4/5"
-            />
-          ) : (
-            <span
-              class="flex aspect-square items-center justify-center rounded bg-sand font-heading text-3xl font-bold text-rust lg:row-span-2 lg:aspect-4/5 lg:text-7xl"
-              aria-hidden="true"
-            >
-              {initials(person.first, person.name)}
-            </span>
-          )}
+        <article class="grid grid-cols-[88px_1fr] gap-x-4 rounded-md border border-rule bg-card p-5 sm:p-8 lg:grid-cols-[240px_1fr] lg:gap-x-10">
+          <Avatar person={person} class="w-full text-3xl lg:row-span-2 lg:text-7xl" />
           <div class="self-center lg:self-start">
             <p class="kicker text-rust max-sm:text-[0.8125rem]">{person.role}</p>
             <h2 class="mt-1.5 text-[1.625rem] leading-tight sm:text-[2.125rem]">{person.name}</h2>

@@ -1,17 +1,20 @@
 ---
+import { Image } from "astro:assets";
+import classPhoto from "@/assets/photos/coding-class.jpg";
+import heroPhoto from "@/assets/photos/hero-laptop.jpg";
+import studyPhoto from "@/assets/photos/study-notebook.jpg";
+import Avatar from "@/components/Avatar.astro";
 import Button from "@/components/Button.astro";
+import CohortBand from "@/components/CohortBand.astro";
 import MiniMap from "@/components/MiniMap.astro";
 import TrackLegend from "@/components/TrackLegend.astro";
 import TrackMap from "@/components/TrackMap.astro";
-import { getNextClasses, getTracks, getVideo, getWeeks, latestWeek, videoUrl } from "@/content/classes";
-import type { Track } from "@/content/classes";
 import { getHome } from "@/content/home";
 import { pathTo } from "@/content/pages";
-import { siteConfig } from "@/content/site-config";
 import type { Language } from "@/content/site-config";
-import { getShared, mailTo, youtube } from "@/content/site-content";
+import { mailTo } from "@/content/site-content";
+import { getTeam } from "@/content/team";
 import PageLayout from "@/layouts/PageLayout.astro";
-import VideoPicture from "./VideoPicture.astro";
 
 interface Props {
   lang: Language;
@@ -19,106 +22,72 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getHome(lang);
-const { newTab } = getShared(lang);
-const tracks = getTracks(lang);
-
-// Class cards: the last week online, both tracks
-const week = latestWeek(lang);
-const weekInfo = getWeeks(lang)[week - 1]!;
-const cards = (["data", "ai"] as Track[]).flatMap((track) => {
-  const video = getVideo(lang, week, track);
-  return video ? [{ track, video, name: tracks[track].videoTitle, title: weekInfo[track].title }] : [];
-});
-const latest = cards[cards.length - 1]!; // Sunday's class if it is online
-const weekLabel = `${t.classes.fullClass}\u00a0${week}`;
-
-// Classes that are already over when the site is published are left out.
-// The script at the end hides the others once their day has passed.
-const today = new Date().toISOString().slice(0, 10);
-const nextClasses = getNextClasses(lang).filter((item) => item.date >= today);
-
-const cohortLink = siteConfig.applicationsOpen
-  ? { href: siteConfig.applicationUrls[lang], label: t.cohort.apply }
-  : { href: siteConfig.waitlistUrls[lang], label: t.cohort.join };
-
-const clipStyles = [
-  { tile: "bg-[#20211f] text-white", play: "text-glow" },
-  { tile: "bg-accent text-white", play: "text-white" },
-  { tile: "bg-[#e3dccb] text-[#20211f]", play: "text-accent" },
-];
+const { people } = getTeam(lang);
 ---
 
 <PageLayout lang={lang} page="home" title={t.meta.title} description={t.meta.description}>
-  <!-- Hero -->
-  <section class="container-page flex flex-col gap-10 py-11 lg:flex-row lg:items-center lg:gap-12 lg:pb-17">
-    <div class="lg:flex-[1.15]">
+  <!-- Hero: who we are and what we do, in one screen -->
+  <section class="container-page flex flex-col gap-9 py-11 lg:flex-row lg:items-center lg:gap-12 lg:pb-17">
+    <div class="lg:flex-[1.1]">
       <p class="kicker text-rust">{t.hero.kicker}</p>
       <h1 class="heading-page mt-3.5">{t.hero.title}</h1>
       <p class="mt-5 max-w-2xl text-xl text-soft sm:text-[1.3125rem]">{t.hero.text}</p>
       <div class="mt-7 flex flex-wrap gap-3.5">
-        <Button href={videoUrl(latest.video.id)} newTab={newTab} wide>
-          <svg viewBox="0 0 24 24" class="size-4.5" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
-          {t.hero.watch}
-        </Button>
+        <Button href={pathTo("classes", lang)} wide>{t.hero.watch}</Button>
         <Button href="#cohort" variant="outline" wide>{t.hero.join}</Button>
       </div>
+      <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 font-semibold">
+        {t.hero.facts.map((fact) => <li class="flex items-center gap-2.5"><span class="size-2 bg-orange" />{fact}</li>)}
+      </ul>
     </div>
-    <a
-      href={videoUrl(latest.video.id)}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="block overflow-hidden rounded-md shadow-[0_18px_40px_rgba(32,33,31,0.18)] dark:border dark:border-rule lg:flex-1"
-    >
-      <VideoPicture title={latest.name} label={weekLabel} language={t.classes.language} length={latest.video.length} large />
-      <span class="sr-only">{t.classes.watch} {newTab}</span>
-    </a>
+    <Image
+      src={heroPhoto}
+      alt={t.hero.photoAlt}
+      widths={[480, 760, 1140]}
+      sizes="(min-width: 1024px) 560px, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-3/2 w-full rounded-md object-cover object-[70%_50%] lg:aspect-5/4 lg:min-w-0 lg:flex-1"
+    />
   </section>
 
-  <!-- Classes -->
-  <section id="classes" class="section-y overflow-hidden bg-sand">
+  <!-- About -->
+  <section id="about" class="section-y bg-card">
     <div class="container-page">
-      <div class="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 class="heading-section">{t.classes.title}</h2>
-        <a href={youtube.playlists} target="_blank" rel="noopener noreferrer" class="text-link inline-flex min-h-11 items-center">
-          {t.classes.all}<span class="sr-only">&nbsp;{newTab}</span>
-        </a>
-      </div>
-
-      <div class="swipe-row mt-5 sm:mt-7">
-        <!-- First on phones, last on computers -->
-        <div class="flex flex-col gap-4 rounded-md bg-accent p-6 text-white sm:order-last">
-          <h3 class="kicker font-body">{t.classes.next}</h3>
-          {
-            nextClasses.map((item) => (
-              <div data-class-date={item.date} class="border-t border-white/45 pt-3">
-                <p class="font-bold">{item.label}</p>
-                <p class="mt-0.5 font-heading text-[1.3125rem] font-bold leading-tight">{item.title}</p>
-              </div>
-            ))
-          }
-          <p data-next-time hidden={nextClasses.length === 0}>{t.classes.nextTime}</p>
-          <p data-no-date hidden={nextClasses.length > 0}>{t.classes.noDate}</p>
-          <Button href={youtube.subscribe} newTab={newTab} variant="white" class="mt-auto self-start">{t.classes.remind}</Button>
+      <div class="grid gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+        <Image
+          src={studyPhoto}
+          alt={t.about.photoAlt}
+          widths={[480, 760, 960]}
+          sizes="(min-width: 1024px) 480px, 100vw"
+          class="aspect-4/3 w-full rounded-md object-cover object-[50%_45%] lg:aspect-auto lg:h-full lg:max-h-[36rem]"
+        />
+        <div>
+          <p class="kicker text-rust">{t.about.kicker}</p>
+          <h2 class="heading-section mt-3">{t.about.title}</h2>
+          <p class="mt-4 text-xl text-soft">{t.about.intro}</p>
+          <ul class="mt-7 grid gap-5">
+            {
+              t.about.points.map((point) => (
+                <li class="border-t-4 border-orange pt-3.5">
+                  <h3 class="text-[1.375rem]">{point.title}</h3>
+                  <p class="mt-1 text-muted">{point.text}</p>
+                </li>
+              ))
+            }
+          </ul>
         </div>
+      </div>
+      <dl class="mt-11 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-rule pt-8 lg:grid-cols-3">
         {
-          cards.map((card) => (
-            <a
-              href={videoUrl(card.video.id)}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex flex-col overflow-hidden rounded-md border border-rule bg-card transition-shadow hover:shadow-lg"
-            >
-              <VideoPicture title={card.name} label={weekLabel} language={t.classes.language} length={card.video.length} />
-              <span class="flex flex-1 flex-col gap-2.5 p-5">
-                <h3 class="text-[1.3125rem]">{card.title}</h3>
-                <span class="text-link mt-auto group-hover:text-ink">
-                  {t.classes.watch}<span class="sr-only">&nbsp;{newTab}</span>
-                </span>
-              </span>
-            </a>
+          t.about.numbers.map((number) => (
+            <div class="flex flex-col-reverse justify-end gap-2">
+              <dt class="text-muted">{number.label}</dt>
+              <dd class="font-heading text-[2.5rem] font-bold leading-none lg:text-[3.375rem]">{number.value}</dd>
+            </div>
           ))
         }
-      </div>
+      </dl>
     </div>
   </section>
 
@@ -137,76 +106,46 @@ const clipStyles = [
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="section-y bg-card">
-    <div class="container-page">
-      <h2 class="heading-section">{t.how.title}</h2>
-      <ol class="mt-5 grid lg:mt-6.5 lg:grid-cols-5 lg:gap-7">
-        {
-          t.how.steps.map((step, index) => (
-            <li class="grid grid-cols-[2.75rem_1fr] gap-x-2 border-t border-rule py-3.5 lg:block lg:border-0 lg:py-0">
-              <span class="row-span-2 font-heading text-[2.125rem] font-bold leading-[1.1] text-orange lg:text-[2.75rem]" aria-hidden="true">{index + 1}</span>
-              <h3 class="text-[1.375rem] lg:my-1.5">{step.title}</h3>
-              <p class="text-muted">
-                {step.link && (
-                  <>
-                    <a href={youtube.subscribe} target="_blank" rel="noopener noreferrer" class="text-link">
-                      {step.link}<span class="sr-only">&nbsp;{newTab}</span>
-                    </a>{" "}
-                  </>
-                )}
-                {step.text}
-              </p>
-            </li>
-          ))
-        }
-      </ol>
+  <!-- Mission -->
+  <section class="section-y bg-sand">
+    <div class="container-page grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="kicker text-rust">{t.mission.kicker}</p>
+        <h2 class="heading-section mt-3">{t.mission.title}</h2>
+        <p class="mt-4 text-xl text-soft">{t.mission.text}</p>
+      </div>
+      <Image
+        src={classPhoto}
+        alt={t.mission.photoAlt}
+        widths={[480, 760, 1000]}
+        sizes="(min-width: 1024px) 560px, 100vw"
+        class="aspect-3/2 w-full rounded-md object-cover object-[50%_31%]"
+      />
     </div>
   </section>
 
-  <!-- Short clips -->
-  <section class="section-y container-page flex flex-col gap-6 overflow-hidden lg:flex-row lg:items-center lg:gap-12">
-    <div class="lg:w-80 lg:shrink-0">
-      <h2 class="heading-section">{t.clips.title}</h2>
-      <p class="mt-3.5 text-muted">{t.clips.text}</p>
-      <Button href={youtube.shorts} newTab={newTab} variant="outline" class="mt-5">{t.clips.all}</Button>
+  <!-- Team -->
+  <section class="section-y container-page">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2 class="heading-section">{t.team.title}</h2>
+      <Button href={pathTo("team", lang)} variant="outline">{t.team.link}</Button>
     </div>
-    <ul class="swipe-row max-sm:*:basis-[52%]! sm:justify-end sm:*:max-w-60 sm:*:basis-40!">
+    <ul class="mt-7 grid gap-6 lg:grid-cols-3">
       {
-        t.clips.items.map((clip, index) => (
-          <li>
-            <a
-              href={`https://www.youtube.com/shorts/${clip.id}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              class:list={["flex aspect-9/16 flex-col rounded-[10px] px-4.5 py-5 transition-transform hover:-translate-y-1", clipStyles[index % 3]!.tile]}
-            >
-              <svg viewBox="0 0 48 48" class:list={["size-12", clipStyles[index % 3]!.play]} aria-hidden="true">
-                <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3" />
-                <path d="M20 15v18l14-9z" fill="currentColor" />
-              </svg>
-              <span class="mt-auto font-heading text-[1.4375rem] font-bold leading-[1.12]">{clip.title}</span>
-              <span class="sr-only">{newTab}</span>
-            </a>
+        people.map((person) => (
+          <li class="flex items-center gap-4.5">
+            <Avatar person={person} class="w-22 text-3xl lg:w-28 lg:text-4xl" />
+            <div>
+              <h3 class="text-[1.375rem] leading-tight">{person.name}</h3>
+              <p class="mt-1 text-muted">{person.role}</p>
+            </div>
           </li>
         ))
       }
     </ul>
   </section>
 
-  <!-- Cohort 2 -->
-  <section id="cohort" class="section-y bg-accent text-white">
-    <div class="container-page flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-16">
-      <div class="lg:flex-1">
-        <h2 class="heading-section">{t.cohort.title}</h2>
-        <p class="mt-3 max-w-2xl text-xl">{t.cohort.text}</p>
-      </div>
-      <div class="lg:w-84">
-        <Button href={cohortLink.href} newTab={newTab} variant="white" class="w-full text-lg">{cohortLink.label}</Button>
-        <p class="mt-3 text-base">{t.cohort.note}</p>
-      </div>
-    </div>
-  </section>
+  <CohortBand lang={lang} />
 
   <!-- Teachers and partners -->
   <section id="partners" class="section-y bg-night text-white">
@@ -224,30 +163,6 @@ const clipStyles = [
           ))
         }
       </div>
-      <dl class="mt-11 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-3">
-        {
-          t.partners.numbers.map((number) => (
-            <div class="flex flex-col-reverse justify-end gap-2">
-              <dt class="text-pale">{number.label}</dt>
-              <dd class="font-heading text-[2.5rem] font-bold leading-none lg:text-[3.375rem]">{number.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
   </section>
 </PageLayout>
-
-<script>
-  // The site is only rebuilt when someone changes it. This hides the live
-  // classes whose day has passed, so an old date never stays on the page.
-  const today = new Date().toISOString().slice(0, 10);
-  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-class-date]"));
-  items.forEach((item) => {
-    item.hidden = (item.dataset.classDate ?? "") < today;
-  });
-
-  const none = items.every((item) => item.hidden);
-  document.querySelector<HTMLElement>("[data-next-time]")!.hidden = none;
-  document.querySelector<HTMLElement>("[data-no-date]")!.hidden = !none;
-</script>

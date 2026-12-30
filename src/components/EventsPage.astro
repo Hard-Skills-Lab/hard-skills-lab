@@ -1,6 +1,7 @@
 ---
 import Button from "@/components/Button.astro";
 import EventCard from "@/components/EventCard.astro";
+import EventFeature from "@/components/EventFeature.astro";
 import InviteBand from "@/components/InviteBand.astro";
 import { getEvents } from "@/content/events";
 import { pathTo } from "@/content/pages";
@@ -15,6 +16,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = getEvents(lang);
 const { newTab } = getShared(lang);
+const [next, ...later] = t.upcoming;
 ---
 
 <PageLayout lang={lang} page="events" title={t.meta.title} description={t.meta.description}>
@@ -28,11 +30,16 @@ const { newTab } = getShared(lang);
     <div class="container-page">
       <h2 class="heading-section">{t.comingUp}</h2>
       {
-        t.upcoming.length > 0 ? (
-          <div class="mt-7 grid gap-5 lg:grid-cols-2">
-            {t.upcoming.map((event) => (
-              <EventCard event={event} kind={t.kinds[event.kind]} link={t.open} newTab={newTab} />
-            ))}
+        next ? (
+          <div class="mt-7 grid gap-5">
+            <EventFeature event={next} kind={t.kinds[next.kind]} subscribe={t.empty.button} open={t.open} newTab={newTab} />
+            {later.length > 0 && (
+              <div class="grid gap-5 lg:grid-cols-2">
+                {later.map((event) => (
+                  <EventCard event={event} kind={t.kinds[event.kind]} link={t.open} newTab={newTab} />
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <div class="mt-7 flex flex-col items-start gap-3.5 rounded-md bg-night p-6 text-white sm:p-9">
@@ -65,7 +72,7 @@ const { newTab } = getShared(lang);
         <h2 class="heading-section">{t.pastTitle}</h2>
         {t.past.length === 0 && <p class="mt-2.5 max-w-xl text-muted">{t.pastEmpty}</p>}
       </div>
-      <Button href={pathTo("home", lang, "classes")} variant="dark" class="self-start">{t.classes}</Button>
+      <Button href={pathTo("classes", lang)} variant="dark" class="self-start">{t.classes}</Button>
     </div>
     {
       t.past.length > 0 && (

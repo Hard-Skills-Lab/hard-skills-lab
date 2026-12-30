@@ -7,20 +7,30 @@ export interface HslEvent {
   text: string;
   // For example "Saturday 6 February, 2 pm GMT"
   when: string;
-  // Last day the event counts as "coming up", for example "2027-02-06"
-  date: string;
+  // Day of the event, for example "2027-02-06". Leave it out while the date is
+  // not fixed: the event then stays under "Coming up".
+  date?: string;
+  // Drawing shown next to the event (see EventFeature.astro)
+  picture?: "robot";
   speaker?: string;
   // Link to the live or, afterwards, to the video
   href?: string;
 }
 
-// Add an event only when its date and speaker are confirmed, and the speaker
-// agrees to have their name here. Each language has its own events. After its
+// Add a speaker's name only when they agree to have it here. Each language has its own events. After its
 // day an event moves to "Past events" the next time the site is published.
 //
 //   { kind: "live", title: "...", text: "...", when: "...", date: "2027-02-06", speaker: "...", href: "https://youtu.be/..." },
 const events: Record<Language, HslEvent[]> = {
-  en: [],
+  en: [
+    {
+      kind: "live",
+      title: "Robotics for beginners",
+      text: "How does a robot see, decide and move? A first look with a guest speaker. You don’t need any experience.",
+      when: "We are preparing it. Date and speaker to be confirmed.",
+      picture: "robot",
+    },
+  ],
   fr: [],
 };
 
@@ -37,8 +47,8 @@ export function getEvents(lang: Language) {
         "Des sessions en direct et des conférences filmées, gratuites et ouvertes à tous, sur un sujet tech à la fois.",
       ),
     },
-    upcoming: list.filter((event) => event.date >= today),
-    past: list.filter((event) => event.date < today),
+    upcoming: list.filter((event) => !event.date || event.date >= today),
+    past: list.filter((event) => event.date && event.date < today),
     kicker: t("Events and special lectures", "Événements et conférences"),
     title: t("One subject, one session", "Un sujet, une session"),
     intro: t(

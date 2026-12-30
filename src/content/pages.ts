@@ -5,6 +5,7 @@ import type { Language } from "./site-config";
 export const pagePaths = {
   home: { en: "/en/", fr: "/fr/" },
   programme: { en: "/en/programme/", fr: "/fr/programme/" },
+  classes: { en: "/en/classes/", fr: "/fr/cours/" },
   events: { en: "/en/events/", fr: "/fr/evenements/" },
   team: { en: "/en/team/", fr: "/fr/equipe/" },
 } as const;

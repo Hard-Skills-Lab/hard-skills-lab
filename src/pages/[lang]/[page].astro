@@ -1,15 +1,16 @@
 ---
-// Programme, Events and Team, at the addresses listed in content/pages.ts
+// Programme, Classes, Events and Team, at the addresses listed in content/pages.ts
+import ClassesPage from "@/components/classes/ClassesPage.astro";
 import EventsPage from "@/components/EventsPage.astro";
 import ProgrammePage from "@/components/programme/ProgrammePage.astro";
 import TeamPage from "@/components/TeamPage.astro";
 import { pagePaths } from "@/content/pages";
 import type { Language } from "@/content/site-config";
 
-const pages = { programme: ProgrammePage, events: EventsPage, team: TeamPage };
+const pages = { programme: ProgrammePage, classes: ClassesPage, events: EventsPage, team: TeamPage };
 
 export function getStaticPaths() {
-  return (["programme", "events", "team"] as const).flatMap((name) =>
+  return (["programme", "classes", "events", "team"] as const).flatMap((name) =>
     (["en", "fr"] as const).map((lang) => ({
       // "/fr/equipe/" gives "equipe"
       params: { lang, page: pagePaths[name][lang].split("/")[2] },

@@ -109,7 +109,7 @@ const graph = {
     organization,
     website,
     webPage,
-    ...(page === "home" || page === "programme" ? courses : []),
+    ...(page !== "events" && page !== "team" ? courses : []),
     ...(page === "programme" ? [faqPage] : []),
   ],
 };

@@ -1,0 +1,48 @@
+---
+// The next event, large, with its drawing
+import type { HslEvent } from "@/content/events";
+import { youtube } from "@/content/site-content";
+import Button from "./Button.astro";
+
+interface Props {
+  event: HslEvent;
+  /** "Live session" or "Recorded lecture" */
+  kind: string;
+  /** Button while there is no link to the event yet */
+  subscribe: string;
+  open: string;
+  newTab: string;
+}
+
+const { event, kind, subscribe, open, newTab } = Astro.props;
+---
+
+<article class="flex flex-col gap-8 rounded-md bg-night p-6 text-white sm:p-9 lg:flex-row lg:items-center lg:gap-12">
+  <div class="flex flex-col items-start gap-3.5 lg:flex-1">
+    <p class="rounded-sm bg-accent px-2.5 py-1 text-[0.8125rem] font-bold uppercase leading-tight tracking-[0.06em]">{kind}</p>
+    <h3 class="text-[clamp(1.875rem,1.4rem+1.8vw,2.875rem)] leading-[1.05]">{event.title}</h3>
+    <p class="max-w-xl text-xl text-pale">{event.text}</p>
+    <p class="font-bold text-glow">{[event.when, event.speaker].filter(Boolean).join(" · ")}</p>
+    <Button href={event.href ?? youtube.subscribe} newTab={newTab} variant="white" class="mt-1.5">{event.href ? open : subscribe}</Button>
+  </div>
+  {
+    event.picture === "robot" && (
+      // A robot arm picking up a block
+      <svg viewBox="0 0 420 300" class="h-auto w-full max-w-[420px] lg:w-2/5" aria-hidden="true">
+        <path d="M20 262H400" stroke="#6b6c66" stroke-width="3" />
+        <rect x="62" y="226" width="104" height="36" class="fill-orange" />
+        <g fill="none" stroke="#f4f1ea" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M114 220L150 112L268 82L300 150" stroke-width="20" />
+          <path d="M274 190V164H326V190" stroke-width="10" />
+        </g>
+        <g class="fill-glow">
+          <circle cx="114" cy="220" r="17" />
+          <circle cx="150" cy="112" r="15" />
+          <circle cx="268" cy="82" r="13" />
+        </g>
+        <rect x="282" y="178" width="36" height="36" class="fill-orange" />
+        <path d="M300 222V252" class="stroke-glow" stroke-width="3" stroke-dasharray="5 6" />
+      </svg>
+    )
+  }
+</article>

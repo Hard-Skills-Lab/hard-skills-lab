@@ -10,11 +10,11 @@ export function getShared(lang: Language) {
   const t = translator(lang);
 
   const menu: Array<{ label: string; href: string; page?: PageName }> = [
-    { label: t("Classes", "Cours"), href: pathTo("home", lang, "classes") },
+    { label: t("Home", "Accueil"), href: pathTo("home", lang), page: "home" },
     { label: t("Programme", "Programme"), href: pathTo("programme", lang), page: "programme" },
+    { label: t("Classes", "Cours"), href: pathTo("classes", lang), page: "classes" },
     { label: t("Events", "Événements"), href: pathTo("events", lang), page: "events" },
     { label: t("Team", "Équipe"), href: pathTo("team", lang), page: "team" },
-    { label: t("Cohort 2", "Cohorte 2"), href: pathTo("home", lang, "cohort") },
     { label: t("Partners", "Partenaires"), href: pathTo("home", lang, "partners") },
   ];
 
