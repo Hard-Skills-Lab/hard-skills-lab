@@ -1,6 +1,6 @@
 # Interest list form ("Stay updated")
 
-Every main button on the site opens this form while applications are closed
+The Cohort 2 button on the home page opens this form while applications are closed
 (`applicationsOpen: false` in `src/content/site-config.ts`).
 
 Until its links are filled in, those buttons open an email to

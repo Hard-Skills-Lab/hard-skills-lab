@@ -1,62 +1,21 @@
 ---
-import type { Language } from "../content/site-config";
+import type { PageName } from "@/content/pages";
+import { pathTo } from "@/content/pages";
+import type { Language } from "@/content/site-config";
+import { getShared } from "@/content/site-content";
 
 interface Props {
   lang: Language;
-  /** Accessible name of the link that goes to the other language. */
-  switchLabel: string;
-  tone?: "light" | "dark";
+  /** The same page opens in the other language */
+  page: PageName;
   class?: string;
 }
 
-const { lang, switchLabel, tone = "light", class: className } = Astro.props;
-const dark = tone === "dark";
-
-const items: Array<{ code: Language; label: string }> = [
-  { code: "fr", label: "FR" },
-  { code: "en", label: "EN" },
-];
+const { lang, page, class: className } = Astro.props;
+const other = lang === "en" ? "fr" : "en";
 ---
 
-<div class:list={["flex items-center text-sm", className]}>
-  {
-    items.map((item, index) => (
-      <>
-        {index > 0 && (
-          <span
-            class:list={["select-none", dark ? "text-white/40" : "text-rule"]}
-            aria-hidden="true"
-          >
-            /
-          </span>
-        )}
-        {item.code === lang ? (
-          <span
-            class:list={[
-              "inline-flex min-h-11 items-center px-1.5 font-bold",
-              dark ? "text-white" : "text-ink",
-            ]}
-            aria-current="true"
-          >
-            {item.label}
-          </span>
-        ) : (
-          <a
-            href={`/${item.code}/`}
-            hreflang={item.code}
-            lang={item.code}
-            aria-label={switchLabel}
-            class:list={[
-              "inline-flex min-h-11 items-center px-1.5 font-medium transition-colors",
-              dark
-                ? "text-white/70 hover:text-white"
-                : "text-muted hover:text-ink",
-            ]}
-          >
-            {item.label}
-          </a>
-        )}
-      </>
-    ))
-  }
-</div>
+<!-- The only words of the other language on a page: its own name -->
+<a href={pathTo(page, other)} hreflang={other} lang={other} class={className}>
+  {getShared(lang).header.switchLanguage}
+</a>

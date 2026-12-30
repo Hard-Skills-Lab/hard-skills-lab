@@ -1,0 +1,132 @@
+---
+import Button from "@/components/Button.astro";
+import TrackLegend from "@/components/TrackLegend.astro";
+import TrackMap from "@/components/TrackMap.astro";
+import { getVideo, videoUrl } from "@/content/classes";
+import { pathTo } from "@/content/pages";
+import { getProgramme } from "@/content/programme";
+import type { Language } from "@/content/site-config";
+import { getShared } from "@/content/site-content";
+import PageLayout from "@/layouts/PageLayout.astro";
+import AccidentsChart from "./AccidentsChart.astro";
+import ChurnChart from "./ChurnChart.astro";
+import WeekList from "./WeekList.astro";
+import WeekPanels from "./WeekPanels.astro";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getProgramme(lang);
+const { newTab } = getShared(lang);
+const firstClass = videoUrl(getVideo(lang, 1, "data")!.id);
+const { accidents, churn } = t.build;
+---
+
+<PageLayout lang={lang} page="programme" title={t.meta.title} description={t.meta.description}>
+  <section class="bg-night py-11 text-white sm:py-15">
+    <div class="container-page">
+      <p class="kicker text-glow">{t.kicker}</p>
+      <h1 class="heading-page mt-3.5 max-w-[13em]">{t.title}</h1>
+      <p class="mt-5 max-w-2xl text-xl text-pale sm:text-[1.3125rem]">{t.intro}</p>
+      <div class="mt-7 flex flex-wrap gap-3.5">
+        <Button href={firstClass} newTab={newTab} wide>{t.start}</Button>
+        <Button href={pathTo("home", lang, "cohort")} variant="outlineLight" wide>{t.join}</Button>
+      </div>
+
+      <div class="mt-11 sm:mt-13"><TrackLegend lang={lang} /></div>
+      <!-- Computers: the map with a panel. Phones and tablets: a list that opens. -->
+      <div class="hidden lg:block">
+        <p class="mb-3.5 mt-1.5 text-pale">{t.map.click}</p>
+        <TrackMap lang={lang} interactive />
+        <WeekPanels lang={lang} />
+      </div>
+      <div class="lg:hidden">
+        <p class="mb-4 mt-1.5 text-pale">{t.map.tap}</p>
+        <WeekList lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y container-page">
+    <h2 class="heading-section">{t.yourWeek.title}</h2>
+    <ul class="mt-6 grid gap-x-8 gap-y-5 sm:mt-7 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        t.yourWeek.items.map((item) => (
+          <li>
+            <p class="kicker text-rust">{item.kicker}</p>
+            <h3 class="my-1.5 text-[1.4375rem]">{item.title}</h3>
+            <p class="text-muted">{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section-y bg-sand">
+    <div class="container-page">
+      <h2 class="heading-section">{t.build.title}</h2>
+      <ol class="mt-7 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4 lg:gap-x-7">
+        {
+          t.build.steps.map((step, index) => (
+            <li class="flex items-baseline gap-3.5">
+              <span class="font-heading text-[2.125rem] font-bold leading-none text-orange" aria-hidden="true">{index + 1}</span>
+              <span>
+                <strong class="font-heading text-xl">{step.title}</strong>
+                <span class="block text-muted">{step.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="mt-10">{t.build.projectsIntro}</p>
+      <div class="mt-4.5 grid gap-6 lg:grid-cols-2">
+        {
+          [accidents, churn].map((project) => (
+            <article class="flex flex-col gap-3.5 rounded-md border border-rule bg-card p-5 sm:p-7">
+              <p class="kicker text-rust">{project.kicker}</p>
+              <h3 class="text-[1.625rem] leading-tight">{project.title}</h3>
+              {project === accidents ? (
+                <AccidentsChart label={accidents.chartLabel} days={accidents.days} hourUnit={accidents.hourUnit} />
+              ) : (
+                <ChurnChart label={churn.chartLabel} />
+              )}
+              <p class="text-soft">{project.text}</p>
+              <p class="text-[0.9375rem] text-muted">{project.note}</p>
+              <a href={project.href} target="_blank" rel="noopener noreferrer" class="text-link mt-auto inline-flex min-h-11 items-center self-start">
+                {t.build.code}<span class="sr-only">&nbsp;{newTab}</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-y container-page grid gap-x-11 gap-y-7 lg:grid-cols-3">
+    {
+      t.questions.map((item) => (
+        <div>
+          <h2 class="mb-1.5 text-[1.3125rem]">{item.question}</h2>
+          <p class="text-muted">{item.answer}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Two ways to go on: learners and partners -->
+  <section class="grid text-white lg:grid-cols-2">
+    <div class="flex flex-col items-start gap-4 bg-accent px-5 py-10 sm:px-8 sm:py-14 lg:pl-[max(2rem,calc(50vw-36.875rem))]">
+      <p class="kicker">{t.closing.learnKicker}</p>
+      <h2 class="heading-section max-w-md">{t.closing.learnTitle}</h2>
+      <Button href={firstClass} newTab={newTab} variant="white">{t.closing.learnButton}</Button>
+    </div>
+    <div class="flex flex-col items-start gap-4 bg-night px-5 py-10 sm:px-8 sm:py-14 lg:px-16">
+      <p class="kicker text-glow">{t.closing.workKicker}</p>
+      <h2 class="heading-section max-w-lg">{t.closing.workTitle}</h2>
+      <Button href={pathTo("home", lang, "partners")} variant="white">{t.closing.workButton}</Button>
+    </div>
+  </section>
+</PageLayout>

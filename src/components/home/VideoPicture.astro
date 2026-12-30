@@ -1,0 +1,31 @@
+---
+// The dark tile that stands for a class video
+import SmallLogo from "./SmallLogo.astro";
+
+interface Props {
+  title: string;
+  label: string;
+  language: string;
+  length: string;
+  large?: boolean;
+}
+
+const { title, label, language, length, large = false } = Astro.props;
+---
+
+<span class="relative flex aspect-video flex-col bg-[#20211f] px-5 py-4.5 text-white">
+  <span class="flex items-center justify-between">
+    <SmallLogo />
+    <span class="rounded-sm bg-white px-2.5 py-1 text-[0.8125rem] font-bold uppercase leading-tight tracking-[0.06em] text-[#20211f]">{language}</span>
+  </span>
+  <span class="mt-auto text-[0.8125rem] font-bold uppercase tracking-[0.12em] text-glow">{label}</span>
+  <span
+    class:list={[
+      "mt-1 pr-15 font-heading font-bold leading-[1.05]",
+      large ? "text-[clamp(1.625rem,1rem+2vw,2.5rem)]" : "text-[clamp(1.5rem,1.1rem+0.9vw,1.875rem)]",
+    ]}
+  >
+    {title}
+  </span>
+  <span class="absolute bottom-3 right-3 rounded-sm bg-black px-1.5 py-0.5 text-[0.8125rem] font-bold">{length}</span>
+</span>

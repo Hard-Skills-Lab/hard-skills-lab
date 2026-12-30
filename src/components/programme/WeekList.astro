@@ -1,0 +1,66 @@
+---
+// Phones and tablets: the map as a list. Each week is a <details>, so it
+// opens without JavaScript, and only one stays open at a time.
+import { getWeeks } from "@/content/classes";
+import { getProgramme } from "@/content/programme";
+import type { Language } from "@/content/site-config";
+import WeekDetail from "./WeekDetail.astro";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const { map } = getProgramme(lang);
+---
+
+<ol>
+  {
+    getWeeks(lang).map((week, index) => {
+      const number = index + 1;
+      return (
+        <li class="flex gap-4">
+          {/* The two lines on the left. They join at the top of week 7. */}
+          <div class="relative w-[50px] shrink-0" aria-hidden="true">
+            {number < 7 && (
+              <>
+                <span class:list={["absolute bottom-0 left-[9px] w-1.5 bg-glow", number === 1 ? "top-[34px]" : "top-0"]} />
+                <span class:list={["absolute bottom-0 left-[35px] w-1.5 bg-[#f4f1ea]", number === 1 ? "top-[34px]" : "top-0"]} />
+                <span class="absolute left-[2px] top-6 size-5 rounded-full border-5 border-glow bg-night" />
+                <span class="absolute left-[28px] top-6 size-5 rounded-full border-5 border-[#f4f1ea] bg-night" />
+              </>
+            )}
+            {number === 7 && (
+              <>
+                <svg viewBox="0 0 50 34" class="absolute left-0 top-0 h-[34px] w-[50px]" fill="none" stroke-width="6">
+                  <path d="M38 0C38 20 25 14 25 34" stroke="#f4f1ea" />
+                  <path d="M12 0C12 20 25 14 25 34" class="stroke-glow" />
+                </svg>
+                <span class="absolute bottom-0 left-[22px] top-[34px] w-1.5 bg-glow" />
+              </>
+            )}
+            {number === 8 && <span class="absolute left-[22px] top-0 h-[34px] w-1.5 bg-glow" />}
+            {number > 6 && <span class="absolute left-[12px] top-[21px] size-[26px] rounded-full border-5 border-glow bg-night" />}
+          </div>
+
+          <details name="weeks" open={number === 1} class="group min-w-0 flex-1 border-b border-white/20">
+            <summary class="flex cursor-pointer list-none items-center gap-3 py-3 leading-snug [&::-webkit-details-marker]:hidden">
+              <span class="min-w-0 flex-1">
+                <span class="block text-[0.8125rem] font-bold uppercase tracking-[0.06em] text-glow">{map.week} {number}</span>
+                <span class="block font-bold">{week.data.short}</span>
+                {week.ai.short && <span class="block text-pale">{week.ai.short}</span>}
+              </span>
+              <svg viewBox="0 0 20 20" class="size-5 stroke-glow" stroke-width="2.5" aria-hidden="true">
+                <path d="M3 10H17" />
+                <path d="M10 3V17" class="group-open:hidden" />
+              </svg>
+            </summary>
+            <div class="pb-6 pt-1.5">
+              <WeekDetail lang={lang} number={number} week={week} />
+            </div>
+          </details>
+        </li>
+      );
+    })
+  }
+</ol>

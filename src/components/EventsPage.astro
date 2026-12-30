@@ -1,0 +1,84 @@
+---
+import Button from "@/components/Button.astro";
+import EventCard from "@/components/EventCard.astro";
+import InviteBand from "@/components/InviteBand.astro";
+import { getEvents } from "@/content/events";
+import { pathTo } from "@/content/pages";
+import type { Language } from "@/content/site-config";
+import { getShared, mailTo, youtube } from "@/content/site-content";
+import PageLayout from "@/layouts/PageLayout.astro";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getEvents(lang);
+const { newTab } = getShared(lang);
+---
+
+<PageLayout lang={lang} page="events" title={t.meta.title} description={t.meta.description}>
+  <section class="container-page py-11 sm:py-13">
+    <p class="kicker text-rust">{t.kicker}</p>
+    <h1 class="heading-page mt-3.5">{t.title}</h1>
+    <p class="mt-5 max-w-2xl text-xl text-soft sm:text-[1.3125rem]">{t.intro}</p>
+  </section>
+
+  <section class="section-y bg-sand">
+    <div class="container-page">
+      <h2 class="heading-section">{t.comingUp}</h2>
+      {
+        t.upcoming.length > 0 ? (
+          <div class="mt-7 grid gap-5 lg:grid-cols-2">
+            {t.upcoming.map((event) => (
+              <EventCard event={event} kind={t.kinds[event.kind]} link={t.open} newTab={newTab} />
+            ))}
+          </div>
+        ) : (
+          <div class="mt-7 flex flex-col items-start gap-3.5 rounded-md bg-night p-6 text-white sm:p-9">
+            <h3 class="text-[clamp(1.75rem,1.3rem+1.8vw,2.625rem)] leading-tight">{t.empty.title}</h3>
+            <p class="max-w-xl text-xl text-pale">{t.empty.text}</p>
+            <Button href={youtube.subscribe} newTab={newTab} variant="white" class="mt-1.5">{t.empty.button}</Button>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section-y container-page">
+    <h2 class="heading-section">{t.kindsTitle}</h2>
+    <div class="mt-6.5 grid gap-x-12 gap-y-7 lg:grid-cols-2">
+      <div class="border-t-4 border-orange pt-4">
+        <h3 class="mb-1.5 text-2xl">{t.kinds.live}</h3>
+        <p class="text-muted">{t.liveText}</p>
+      </div>
+      <div class="border-t-4 border-ink pt-4">
+        <h3 class="mb-1.5 text-2xl">{t.kinds.recorded}</h3>
+        <p class="text-muted">{t.recordedText}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule bg-card py-11 sm:py-14">
+    <div class="container-page flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+      <div>
+        <h2 class="heading-section">{t.pastTitle}</h2>
+        {t.past.length === 0 && <p class="mt-2.5 max-w-xl text-muted">{t.pastEmpty}</p>}
+      </div>
+      <Button href={pathTo("home", lang, "classes")} variant="dark" class="self-start">{t.classes}</Button>
+    </div>
+    {
+      t.past.length > 0 && (
+        <div class="container-page mt-7 grid gap-5 lg:grid-cols-2">
+          {t.past.map((event) => (
+            <EventCard event={event} kind={t.kinds[event.kind]} link={t.watch} newTab={newTab} />
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <InviteBand title={t.invite.title} text={t.invite.text}>
+    <Button href={mailTo(t.invite.button)} variant="white" wide>{t.invite.button}</Button>
+  </InviteBand>
+</PageLayout>

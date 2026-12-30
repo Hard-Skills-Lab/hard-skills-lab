@@ -3,37 +3,26 @@ import type { Language } from "../content/site-config";
 
 interface Props {
   lang: Language;
-  /** Use on dark backgrounds (white wordmark). */
-  inverted?: boolean;
   class?: string;
 }
 
-const { lang, inverted = false, class: className } = Astro.props;
+const { lang, class: className } = Astro.props;
 ---
 
 <a
   href={`/${lang}/`}
   class:list={[
-    "inline-flex items-center gap-2.5",
-    inverted ? "text-white" : "text-ink",
+    "inline-flex min-h-11 items-center gap-3 text-ink",
     className,
   ]}
 >
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 28 28"
-    width="28"
-    height="28"
+    width="36"
+    height="36"
     aria-hidden="true"
   >
-    <!-- <style>
-      .fill-orange {
-        fill: #d94f2b;
-      }
-      .fill-paper {
-        fill: #ffffff;
-      }
-    </style> -->
     <rect width="28" height="28" class="fill-orange"></rect>
     <rect x="7" y="7" width="3" height="14" class="fill-white"></rect>
     <rect x="12.5" y="11.666" width="3" height="4.667" class="fill-white"
@@ -41,7 +30,7 @@ const { lang, inverted = false, class: className } = Astro.props;
     <rect x="18" y="7" width="3" height="14" class="fill-white"></rect>
   </svg>
   <span
-    class="font-heading text-xs font-semibold uppercase tracking-[0.06em] min-[400px]:text-sm sm:text-lg"
+    class="whitespace-nowrap font-heading text-[0.9375rem] font-bold uppercase tracking-[0.08em] sm:text-[1.0625rem]"
   >
     Hard Skills Lab
   </span>

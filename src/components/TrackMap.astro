@@ -1,0 +1,72 @@
+---
+// The 8 weeks as two lines that meet in week 7 (computers).
+// On the programme page each week is a button that opens its panel, on the
+// home page the map is only a picture.
+import { getWeeks } from "@/content/classes";
+import { getProgramme } from "@/content/programme";
+import type { Language } from "@/content/site-config";
+
+interface Props {
+  lang: Language;
+  /** Weeks are buttons. The page also needs WeekPanels.astro. */
+  interactive?: boolean;
+}
+
+const { lang, interactive = false } = Astro.props;
+const { map } = getProgramme(lang);
+const weeks = getWeeks(lang);
+const Tag = interactive ? "button" : "div";
+---
+
+<div class="relative">
+  <!-- The lines stretch with the page. The stations below are HTML, so they stay round. -->
+  <svg
+    viewBox="0 0 800 100"
+    preserveAspectRatio="none"
+    class="absolute left-0 top-[78px] h-[100px] w-full"
+    fill="none"
+    stroke-width="6"
+    aria-hidden="true"
+  >
+    <path d="M50 25H555C600 25 600 50 645 50H750" class="stroke-glow" vector-effect="non-scaling-stroke"></path>
+    <path d="M50 75H555C600 75 600 50 645 50" stroke="#f4f1ea" vector-effect="non-scaling-stroke"></path>
+  </svg>
+
+  <div class="relative grid grid-cols-8">
+    {
+      weeks.map((week, index) => {
+        const number = index + 1;
+        const joined = number > 6;
+        return (
+          <Tag
+            type={interactive ? "button" : undefined}
+            aria-pressed={interactive ? (number === 1 ? "true" : "false") : undefined}
+            aria-controls={interactive ? `week-${number}` : undefined}
+            data-week={interactive ? number : undefined}
+            class:list={[
+              "relative block h-[232px] w-full rounded-md text-center text-white",
+              interactive && "cursor-pointer transition-colors hover:bg-white/5 aria-pressed:bg-white/10",
+            ]}
+          >
+            <span class="absolute inset-x-0 top-2.5 text-[0.8125rem] font-bold uppercase tracking-[0.06em] text-glow">
+              {map.week} {number}
+            </span>
+            {joined ? (
+              <>
+                <span class="absolute left-1/2 top-[115px] -ml-[13px] size-[26px] rounded-full border-5 border-glow bg-night" />
+                <span class="absolute inset-x-1 top-[152px] text-[0.9375rem] font-semibold leading-tight">{week.data.short}</span>
+              </>
+            ) : (
+              <>
+                <span class="absolute inset-x-1 top-[50px] text-[0.9375rem] font-semibold leading-tight">{week.data.short}</span>
+                <span class="absolute left-1/2 top-[93px] -ml-[10px] size-5 rounded-full border-5 border-glow bg-night" />
+                <span class="absolute left-1/2 top-[143px] -ml-[10px] size-5 rounded-full border-5 border-[#f4f1ea] bg-night" />
+                <span class="absolute inset-x-1 top-[174px] text-[0.9375rem] font-semibold leading-tight">{week.ai.short}</span>
+              </>
+            )}
+          </Tag>
+        );
+      })
+    }
+  </div>
+</div>

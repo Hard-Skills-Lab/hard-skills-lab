@@ -1,38 +1,28 @@
 ---
-import type { Language } from "../content/site-config";
-import { siteConfig } from "../content/site-config";
-import { getContent, getMainCta } from "../content/site-content";
+import type { Language } from "@/content/site-config";
+import { getShared, youtube } from "@/content/site-content";
 
 interface Props {
   lang: Language;
 }
 
-const { lang } = Astro.props;
-const cta = getMainCta(lang);
-
-// Applications open: the bar links to the form. Closed: it links to the
-// classes on YouTube, and the interest list stays on the main buttons.
-const link = siteConfig.applicationsOpen
-  ? { href: cta.href, label: cta.label }
-  : {
-      href: siteConfig.social.youtube,
-      label: getContent(lang).announcement.watch,
-    };
+const { announcement, newTab } = getShared(Astro.props.lang);
 ---
 
-<!-- Thin bar above the header with the cohort status. Empty text = no bar. -->{
-  cta.status && (
+<!-- Thin bar above the header. No text = no bar. -->
+{
+  announcement.text && (
     <div class="bg-night text-white">
-      <p class="container-page flex flex-wrap items-center justify-center gap-x-3 text-center text-xs sm:text-sm">
-        <span class="py-1">{cta.status}</span>
+      <p class="container-page flex flex-wrap items-center justify-center gap-x-2 py-1 text-center text-[0.9375rem]">
+        <span>{announcement.text}</span>
         <a
-          href={link.href}
+          href={youtube.channel}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-9 items-center font-semibold underline decoration-orange decoration-2 underline-offset-4 transition-colors hover:decoration-white"
+          class="inline-flex min-h-8 items-center font-bold text-glow underline underline-offset-3 hover:text-white"
         >
-          {link.label}
-          <span class="sr-only">&nbsp;{cta.newTab}</span>
+          {announcement.link}
+          <span class="sr-only">&nbsp;{newTab}</span>
         </a>
       </p>
     </div>

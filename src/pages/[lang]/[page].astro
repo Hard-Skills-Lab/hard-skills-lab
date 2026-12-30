@@ -1,0 +1,24 @@
+---
+// Programme, Events and Team, at the addresses listed in content/pages.ts
+import EventsPage from "@/components/EventsPage.astro";
+import ProgrammePage from "@/components/programme/ProgrammePage.astro";
+import TeamPage from "@/components/TeamPage.astro";
+import { pagePaths } from "@/content/pages";
+import type { Language } from "@/content/site-config";
+
+const pages = { programme: ProgrammePage, events: EventsPage, team: TeamPage };
+
+export function getStaticPaths() {
+  return (["programme", "events", "team"] as const).flatMap((name) =>
+    (["en", "fr"] as const).map((lang) => ({
+      // "/fr/equipe/" gives "equipe"
+      params: { lang, page: pagePaths[name][lang].split("/")[2] },
+      props: { name },
+    })),
+  );
+}
+
+const Page = pages[Astro.props.name];
+---
+
+<Page lang={Astro.params.lang as Language} />

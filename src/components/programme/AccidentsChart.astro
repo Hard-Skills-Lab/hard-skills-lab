@@ -1,0 +1,45 @@
+---
+// Accidents per day (rows, Monday first) and hour (columns), Great Britain
+// 2018. Counted from the STATS19 file, 122,635 accidents.
+import counts from "@/content/accidents-2018.json";
+
+interface Props {
+  label: string;
+  days: string[];
+  hourUnit: string;
+}
+
+const { label, days, hourUnit } = Astro.props;
+
+const all = counts.flat();
+const low = Math.min(...all);
+const high = Math.max(...all);
+
+// From pale (fewest accidents) to dark red (most accidents)
+const pale = [243, 233, 224];
+const dark = [143, 47, 20];
+const colour = (value: number) => {
+  const share = (value - low) / (high - low);
+  return `rgb(${pale.map((from, i) => Math.round(from + (dark[i]! - from) * share)).join(" ")})`;
+};
+---
+
+<svg viewBox="0 0 500 194" class="h-auto w-full fill-muted font-body" font-size="17" role="img" aria-label={label}>
+  {
+    counts.map((row, day) => (
+      <>
+        <text x="0" y={day * 24 + 18}>{days[day]}</text>
+        {row.map((value, hour) => (
+          <rect x={46 + hour * 18.9} y={day * 24} width="18" height="23" fill={colour(value)} />
+        ))}
+      </>
+    ))
+  }
+  {
+    [0, 6, 12, 17].map((hour) => (
+      <text x={55 + hour * 18.9} y="188" text-anchor="middle" class:list={[hour === 17 && "fill-rust font-bold"]}>
+        {hour}{hourUnit}
+      </text>
+    ))
+  }
+</svg>

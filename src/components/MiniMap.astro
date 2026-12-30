@@ -1,0 +1,28 @@
+---
+// The same map, small and without words, for the home page on phones
+import { getProgramme } from "@/content/programme";
+import type { Language } from "@/content/site-config";
+
+interface Props {
+  lang: Language;
+}
+
+const { map } = getProgramme(Astro.props.lang);
+const x = (week: number) => 18 + (week - 1) * 41;
+const split = [1, 2, 3, 4, 5, 6];
+---
+
+<svg viewBox="0 0 323 90" class="h-auto w-full" role="img" aria-label={map.miniMap}>
+  <g fill="none" stroke-width="4">
+    <path d="M18 50H223C245 50 243 34 264 34" stroke="#f4f1ea"></path>
+    <path d="M18 18H223C245 18 243 34 264 34H305" class="stroke-glow"></path>
+  </g>
+  <g class="fill-night" stroke-width="4">
+    {split.map((week) => <circle cx={x(week)} cy="18" r="7" class="stroke-glow" />)}
+    {split.map((week) => <circle cx={x(week)} cy="50" r="7" stroke="#f4f1ea" />)}
+    {[7, 8].map((week) => <circle cx={x(week)} cy="34" r="9" class="stroke-glow" />)}
+  </g>
+  <g class="fill-glow font-heading" font-size="16" font-weight="700" text-anchor="middle">
+    {[...split, 7, 8].map((week) => <text x={x(week)} y="84">{week}</text>)}
+  </g>
+</svg>
