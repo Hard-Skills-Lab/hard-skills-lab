@@ -112,14 +112,27 @@ const { people } = getTeam(lang);
       <div>
         <p class="kicker text-rust">{t.mission.kicker}</p>
         <h2 class="heading-section mt-3">{t.mission.title}</h2>
-        <p class="mt-4 text-xl text-soft">{t.mission.text}</p>
+        <p class="mt-4 text-xl text-soft">{t.mission.intro}</p>
+        <ol class="mt-6 grid gap-5">
+          {
+            t.mission.gaps.map((gap, index) => (
+              <li class="flex gap-4">
+                <span class="w-6 shrink-0 font-heading text-[2.125rem] font-bold leading-none text-orange" aria-hidden="true">{index + 1}</span>
+                <div>
+                  <h3 class="text-[1.375rem]">{gap.title}</h3>
+                  <p class="mt-1 text-muted">{gap.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
       </div>
       <Image
         src={classPhoto}
         alt={t.mission.photoAlt}
         widths={[480, 760, 1000]}
         sizes="(min-width: 1024px) 560px, 100vw"
-        class="aspect-3/2 w-full rounded-md object-cover object-[50%_31%]"
+        class="aspect-3/2 w-full rounded-md object-cover object-[50%_31%] lg:aspect-square"
       />
     </div>
   </section>

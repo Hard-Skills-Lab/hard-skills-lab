@@ -48,11 +48,16 @@ export function getHome(lang: Language) {
     },
     mission: {
       kicker: t("Our mission", "Notre mission"),
-      title: t("More people who can work with data and AI", "Plus de personnes capables de travailler avec les données et l'IA"),
-      text: t(
-        "There is not enough free, practical training. We want to close that gap, and build a community of learners who use data to solve real problems.",
-        "Il manque des formations gratuites et pratiques. Nous voulons combler ce manque, et construire une communauté d'apprenants qui utilisent les données pour résoudre de vrais problèmes.",
+      // From the launch post of November 2026
+      title: t("Two gaps, closed together", "Deux écarts à combler ensemble"),
+      intro: t(
+        "Data and AI now sit behind many of the decisions made in business, health, farming and public services. People who know how to use them have a real edge.",
+        "Les données et l'IA sont aujourd'hui derrière beaucoup de décisions, dans les entreprises, la santé, l'agriculture ou les services publics. Ceux qui savent s'en servir ont un vrai avantage.",
       ),
+      gaps: [
+        { title: t("The chance to learn", "La chance d'apprendre"), text: t("Many people never get it. So our training is free, online and in two languages.", "Beaucoup de gens ne l'ont jamais. Notre formation est donc gratuite, en ligne et en deux langues.") },
+        { title: t("The proof that you can do it", "La preuve que vous savez faire"), text: t("Many courses teach the theory, while employers ask for proof that you can turn a messy dataset into an answer. That proof is a project, so every learner builds one.", "Beaucoup de cours enseignent la théorie, alors que les employeurs demandent la preuve que vous savez transformer des données brutes en réponse. Cette preuve, c'est un projet, et chaque apprenant en construit un.") },
+      ],
       photoAlt: t("A coding class in a computer lab, with the teacher at the front", "Un cours de programmation dans une salle informatique, avec le formateur devant la classe"),
     },
     team: {
