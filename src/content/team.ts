@@ -1,6 +1,7 @@
 import type { ImageMetadata } from "astro";
 import gervaisPhoto from "../assets/team/gervais.jpg";
 import huguesPhoto from "../assets/team/hugues.jpg";
+import sabihaPhoto from "../assets/team/sabiha.jpg";
 import type { Language } from "./site-config";
 import { translator } from "./translate";
 
@@ -72,6 +73,7 @@ export function getTeam(lang: Language) {
     },
     {
       first: "Sabiha",
+      photo: sabihaPhoto,
       name: "Sabiha Afrin Siddiqua",
       role: t("Content and coordination", "Contenus et coordination"),
       bio: t(
